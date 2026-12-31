@@ -1,0 +1,9 @@
+{
+  "claim_id": "claim_demo_news",
+  "kind": "news_fact",
+  "text": "Синтетическая новость содержит тестовое событие",
+  "source_refs": [
+    "news:news_demo_001"
+  ],
+  "uncertainty": null
+}

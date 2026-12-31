@@ -1,0 +1,9 @@
+{
+  "claim_id": "claim_demo_bank",
+  "kind": "bank_analysis",
+  "text": "Синтетическая форма банковского утверждения, не подтверждённая позиция банка",
+  "source_refs": [
+    "bank:evidence_demo_001"
+  ],
+  "uncertainty": "Проверка источника требует сервиса"
+}

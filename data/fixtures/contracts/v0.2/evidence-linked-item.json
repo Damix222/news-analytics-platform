@@ -1,0 +1,11 @@
+{
+  "item_id": "item_demo_event",
+  "text": "Синтетический элемент для тестирования provenance",
+  "claim_ids": [
+    "claim_demo_news"
+  ],
+  "source_refs": [
+    "news:news_demo_001"
+  ],
+  "epistemic_status": "supported"
+}

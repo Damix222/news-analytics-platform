@@ -1,0 +1,9 @@
+{
+  "question_id": "question_demo_001",
+  "analysis_id": "analysis_demo_001",
+  "status": "queued",
+  "question": "Какие данные нужны для проверки синтетической гипотезы?",
+  "answer": null,
+  "claim_refs": [],
+  "error": null
+}

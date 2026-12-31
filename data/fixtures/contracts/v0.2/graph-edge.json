@@ -1,0 +1,11 @@
+{
+  "edge_id": "edge_demo_001",
+  "source_node_id": "U_DEMO_001",
+  "target_node_id": "U_DEMO_MISSING",
+  "pay_amount": "999999999999999999999999999999.00000001",
+  "pay_count": 3,
+  "record_count": 2,
+  "is_intra_group": null,
+  "source": "payments_csv",
+  "reason_refs": []
+}

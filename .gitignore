@@ -1,0 +1,61 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv*/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Frontend
+node_modules/
+dist/
+coverage/
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+
+# Local data and databases
+*.db
+*.sqlite
+*.sqlite3
+data/raw/
+data/processed/
+data/private-reports/
+*.db-*
+*.sqlite-*
+*.sqlite3-*
+
+# Private catalog builds (CAT-01): provenance sidecar with raw source values and
+# staging files of build_catalog.py (e.g. .catalog.sqlite.<random>.tmp)
+*.provenance.jsonl
+*.provenance.jsonl.*
+*.tmp
+
+# Provided datasets and archives (distribution rights are unconfirmed)
+datasets/
+drive-download-*.zip
+
+# Python packaging
+*.egg-info/
+build/
+.demo/
+*.pdf
+*.zip
+*.csv
+*.xlsx
+*.pem
+*.key
+*.env
+*.jsonl
+*.7z
+*.tar*
+docs/source-materials/
+private/

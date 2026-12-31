@@ -1,0 +1,29 @@
+{
+  "company_id": "U_DEMO_001",
+  "display_name": "Синтетическая компания 001",
+  "group_id": "group_demo_001",
+  "client_type": "CLIENT",
+  "okved_code": "01.11",
+  "okved_name": "Синтетическая отрасль",
+  "revenue_amount": "123456789012345678901234567890.123456789",
+  "is_large_business": null,
+  "city": "Тестовый город",
+  "region": "Тестовый регион",
+  "employee_fns_band": "Синтетическая категория",
+  "employee_spark_band": "Синтетическая категория",
+  "product_flags": {
+    "rko": true,
+    "gar": false,
+    "loa": true,
+    "lea": false,
+    "dep": false,
+    "zpp": true,
+    "factoring": false
+  },
+  "fts_flag": false,
+  "fts_country_name": null,
+  "data_quality": {
+    "profile_complete": true,
+    "warnings": []
+  }
+}

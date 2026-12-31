@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "news": {
+        "news_id": "news_demo_001",
+        "title": "Синтетическая новость для контрактных тестов",
+        "body_text": "Вымышленный материал о тестовом изменении условий финансирования. Не реальная новость.",
+        "source_url": "https://example.org/synthetic-contract-news",
+        "source_name": "Synthetic fixture",
+        "published_at": "2026-10-20T11:00:00+03:00",
+        "fetched_at": "2026-10-20T12:00:00+03:00",
+        "summary": null,
+        "topics": [
+          "interest_rates",
+          "credit_conditions"
+        ],
+        "content_fingerprint": "synthetic-v02-news-001"
+      },
+      "relevance_level": "high",
+      "rank_score": 7,
+      "ranking_version": "ranker_v1",
+      "relevance_reasons": [
+        {
+          "feature": "product_match",
+          "explanation": "Синтетический признак LOA=true",
+          "source_ref": "company:U_DEMO_001:CL_PRODUCT_LOA_MARK",
+          "points": 3
+        },
+        {
+          "feature": "role_priority",
+          "explanation": "Синтетическая тема для CFO",
+          "source_ref": "news:news_demo_001",
+          "points": 2
+        },
+        {
+          "feature": "freshness",
+          "explanation": "Синтетическая заданная дата",
+          "source_ref": "news:news_demo_001",
+          "points": 2
+        }
+      ],
+      "company_id": "U_DEMO_001",
+      "role": "cfo"
+    }
+  ],
+  "total": 1,
+  "limit": 20,
+  "offset": 0,
+  "ranking_as_of": "2026-10-20T12:00:00+03:00",
+  "ranking_version": "ranker_v1"
+}

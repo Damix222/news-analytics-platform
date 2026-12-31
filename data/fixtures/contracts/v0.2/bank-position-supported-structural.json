@@ -1,0 +1,10 @@
+{
+  "status": "supported",
+  "summary": "Синтетический пример формы; reviewed и содержание не проверены этим DTO",
+  "claim_ids": [
+    "claim_demo_bank"
+  ],
+  "evidence_ids": [
+    "evidence_demo_001"
+  ]
+}

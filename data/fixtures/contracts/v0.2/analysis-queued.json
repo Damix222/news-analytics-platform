@@ -1,0 +1,9 @@
+{
+  "analysis_id": "analysis_demo_001",
+  "status": "queued",
+  "llm_mode": "mock",
+  "insight": null,
+  "error": null,
+  "created_at": "2026-10-20T12:00:00+03:00",
+  "updated_at": "2026-10-20T12:00:00+03:00"
+}

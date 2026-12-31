@@ -1,0 +1,9 @@
+{
+  "node_id": "U_DEMO_MISSING",
+  "company_id": "U_DEMO_MISSING",
+  "display_name": "Синтетический контрагент без профиля",
+  "profile_available": false,
+  "group_id": null,
+  "attention": "not_assessed",
+  "reason_refs": []
+}

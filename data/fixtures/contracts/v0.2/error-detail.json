@@ -1,0 +1,10 @@
+{
+  "code": "validation_error",
+  "message": "Синтетическая ошибка",
+  "details": [
+    {
+      "location": "body",
+      "message": "Некорректные входные данные"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "claim_id": "claim_demo_hypothesis",
+  "kind": "ai_hypothesis",
+  "text": "Вымышленное предположение о возможном внимании к условиям",
+  "source_refs": [
+    "company:U_DEMO_001:CL_PRODUCT_LOA_MARK",
+    "news:news_demo_001"
+  ],
+  "uncertainty": "Условия договоров неизвестны"
+}

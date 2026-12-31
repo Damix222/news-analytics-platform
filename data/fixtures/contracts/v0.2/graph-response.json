@@ -1,0 +1,41 @@
+{
+  "center_company_id": "U_DEMO_001",
+  "scope": "company",
+  "group_id": "group_demo_001",
+  "nodes": [
+    {
+      "node_id": "U_DEMO_001",
+      "company_id": "U_DEMO_001",
+      "display_name": "Синтетическая компания 001",
+      "profile_available": true,
+      "group_id": "group_demo_001",
+      "attention": "not_assessed",
+      "reason_refs": []
+    },
+    {
+      "node_id": "U_DEMO_MISSING",
+      "company_id": "U_DEMO_MISSING",
+      "display_name": "Синтетический контрагент без профиля",
+      "profile_available": false,
+      "group_id": null,
+      "attention": "not_assessed",
+      "reason_refs": []
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "edge_demo_001",
+      "source_node_id": "U_DEMO_001",
+      "target_node_id": "U_DEMO_MISSING",
+      "pay_amount": "999999999999999999999999999999.00000001",
+      "pay_count": 3,
+      "record_count": 2,
+      "is_intra_group": null,
+      "source": "payments_csv",
+      "reason_refs": []
+    }
+  ],
+  "returned_edges": 1,
+  "has_more": false,
+  "analysis_id": null
+}

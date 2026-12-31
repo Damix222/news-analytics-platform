@@ -1,0 +1,9 @@
+{
+  "claim_id": "claim_demo_payment",
+  "kind": "payment_fact",
+  "text": "Синтетический наблюдаемый платёж не доказывает поставку",
+  "source_refs": [
+    "payment:edge_demo_001"
+  ],
+  "uncertainty": null
+}

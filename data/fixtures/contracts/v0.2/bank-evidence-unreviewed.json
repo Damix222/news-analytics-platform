@@ -1,0 +1,12 @@
+{
+  "evidence_id": "evidence_demo_001",
+  "document_id": "document_demo_001",
+  "document_title": "Синтетический документ, не материал банка",
+  "document_date": null,
+  "page_number": 1,
+  "chunk_index": 0,
+  "text": "Вымышленный фрагмент для проверки формы DTO. Не цитата из PDF.",
+  "extraction_method": "ocr",
+  "review_status": "unreviewed",
+  "source_kind": "bank_pdf"
+}

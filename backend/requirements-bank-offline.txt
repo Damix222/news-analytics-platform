@@ -1,0 +1,2 @@
+# Optional PDF inspection for offline BANK-01 ETL/tests only; not server runtime.
+pypdf==6.10.0

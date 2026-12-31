@@ -1,0 +1,6 @@
+{
+  "feature": "product_match",
+  "explanation": "Синтетический признак LOA=true",
+  "source_ref": "company:U_DEMO_001:CL_PRODUCT_LOA_MARK",
+  "points": 3
+}

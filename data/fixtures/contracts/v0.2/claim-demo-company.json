@@ -1,0 +1,9 @@
+{
+  "claim_id": "claim_demo_company",
+  "kind": "company_fact",
+  "text": "В синтетическом профиле задан LOA=true",
+  "source_refs": [
+    "company:U_DEMO_001:CL_PRODUCT_LOA_MARK"
+  ],
+  "uncertainty": null
+}

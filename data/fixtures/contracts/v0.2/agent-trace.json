@@ -1,0 +1,13 @@
+{
+  "trace_id": "trace_demo_001",
+  "analysis_id": "analysis_demo_001",
+  "step_index": 0,
+  "phase": "planning",
+  "tool_name": null,
+  "status": "succeeded",
+  "summary": "Синтетическая форма trace; реальный агент не выполнялся",
+  "source_refs": [],
+  "started_at": "2026-10-20T12:00:00+03:00",
+  "finished_at": "2026-10-20T12:00:00+03:00",
+  "error_code": null
+}

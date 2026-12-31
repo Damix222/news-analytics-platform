@@ -1,0 +1,7259 @@
+{
+  "contract_version": "0.2",
+  "schemas": {
+    "ActorContext": {
+      "serialization": {
+        "additionalProperties": false,
+        "description": "Server-owned context, never a trusted analysis request body.",
+        "properties": {
+          "actor_id": {
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "allowed_company_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Allowed Company Ids",
+            "type": "array"
+          },
+          "demo": {
+            "title": "Demo",
+            "type": "boolean"
+          },
+          "role": {
+            "enum": [
+              "ceo",
+              "cfo"
+            ],
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "actor_id",
+          "role",
+          "allowed_company_ids",
+          "demo"
+        ],
+        "title": "ActorContext",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "description": "Server-owned context, never a trusted analysis request body.",
+        "properties": {
+          "actor_id": {
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "allowed_company_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Allowed Company Ids",
+            "type": "array"
+          },
+          "demo": {
+            "title": "Demo",
+            "type": "boolean"
+          },
+          "role": {
+            "enum": [
+              "ceo",
+              "cfo"
+            ],
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "actor_id",
+          "role",
+          "allowed_company_ids",
+          "demo"
+        ],
+        "title": "ActorContext",
+        "type": "object"
+      }
+    },
+    "AgentTrace": {
+      "serialization": {
+        "additionalProperties": false,
+        "properties": {
+          "analysis_id": {
+            "title": "Analysis Id",
+            "type": "string"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "phase": {
+            "enum": [
+              "planning",
+              "tool_call",
+              "verification",
+              "revision",
+              "finalization"
+            ],
+            "title": "Phase",
+            "type": "string"
+          },
+          "source_refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Source Refs",
+            "type": "array"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "started",
+              "succeeded",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "step_index": {
+            "minimum": 0,
+            "title": "Step Index",
+            "type": "integer"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "tool_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tool Name"
+          },
+          "trace_id": {
+            "title": "Trace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "trace_id",
+          "analysis_id",
+          "step_index",
+          "phase",
+          "tool_name",
+          "status",
+          "summary",
+          "source_refs",
+          "started_at",
+          "finished_at",
+          "error_code"
+        ],
+        "title": "AgentTrace",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "properties": {
+          "analysis_id": {
+            "title": "Analysis Id",
+            "type": "string"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "phase": {
+            "enum": [
+              "planning",
+              "tool_call",
+              "verification",
+              "revision",
+              "finalization"
+            ],
+            "title": "Phase",
+            "type": "string"
+          },
+          "source_refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Source Refs",
+            "type": "array"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "started",
+              "succeeded",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "step_index": {
+            "minimum": 0,
+            "title": "Step Index",
+            "type": "integer"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "tool_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tool Name"
+          },
+          "trace_id": {
+            "title": "Trace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "trace_id",
+          "analysis_id",
+          "step_index",
+          "phase",
+          "tool_name",
+          "status",
+          "summary",
+          "source_refs",
+          "started_at",
+          "finished_at",
+          "error_code"
+        ],
+        "title": "AgentTrace",
+        "type": "object"
+      }
+    },
+    "AnalysisStatus": {
+      "serialization": {
+        "$defs": {
+          "BankPosition": {
+            "additionalProperties": false,
+            "properties": {
+              "claim_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Claim Ids",
+                "type": "array"
+              },
+              "evidence_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Evidence Ids",
+                "type": "array"
+              },
+              "status": {
+                "enum": [
+                  "supported",
+                  "not_found"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "summary": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Summary"
+              }
+            },
+            "required": [
+              "status",
+              "summary",
+              "claim_ids",
+              "evidence_ids"
+            ],
+            "title": "BankPosition",
+            "type": "object"
+          },
+          "BusinessInsight": {
+            "additionalProperties": false,
+            "properties": {
+              "analysis_id": {
+                "title": "Analysis Id",
+                "type": "string"
+              },
+              "bank_position": {
+                "$ref": "#/$defs/BankPosition"
+              },
+              "claims": {
+                "items": {
+                  "$ref": "#/$defs/Claim"
+                },
+                "title": "Claims",
+                "type": "array"
+              },
+              "company_id": {
+                "title": "Company Id",
+                "type": "string"
+              },
+              "event_summary": {
+                "$ref": "#/$defs/EvidenceLinkedItem"
+              },
+              "generated_at": {
+                "format": "date-time",
+                "title": "Generated At",
+                "type": "string"
+              },
+              "graph_highlights": {
+                "items": {
+                  "$ref": "#/$defs/GraphHighlight"
+                },
+                "title": "Graph Highlights",
+                "type": "array"
+              },
+              "limitations": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Limitations",
+                "type": "array"
+              },
+              "llm_mode": {
+                "enum": [
+                  "live",
+                  "mock",
+                  "replay"
+                ],
+                "title": "Llm Mode",
+                "type": "string"
+              },
+              "news_id": {
+                "title": "News Id",
+                "type": "string"
+              },
+              "opportunities": {
+                "items": {
+                  "$ref": "#/$defs/EvidenceLinkedItem"
+                },
+                "title": "Opportunities",
+                "type": "array"
+              },
+              "possible_actions": {
+                "items": {
+                  "$ref": "#/$defs/EvidenceLinkedItem"
+                },
+                "title": "Possible Actions",
+                "type": "array"
+              },
+              "risks": {
+                "items": {
+                  "$ref": "#/$defs/EvidenceLinkedItem"
+                },
+                "title": "Risks",
+                "type": "array"
+              },
+              "role": {
+                "enum": [
+                  "ceo",
+                  "cfo"
+                ],
+                "title": "Role",
+                "type": "string"
+              },
+              "scope": {
+                "enum": [
+                  "company",
+                  "group"
+                ],
+                "title": "Scope",
+                "type": "string"
+              },
+              "why_relevant": {
+                "$ref": "#/$defs/EvidenceLinkedItem"
+              }
+            },
+            "required": [
+              "analysis_id",
+              "company_id",
+              "scope",
+              "role",
+              "news_id",
+              "event_summary",
+              "why_relevant",
+              "risks",
+              "opportunities",
+              "possible_actions",
+              "claims",
+              "bank_position",
+              "limitations",
+              "graph_highlights",
+              "generated_at",
+              "llm_mode"
+            ],
+            "title": "BusinessInsight",
+            "type": "object"
+          },
+          "Claim": {
+            "additionalProperties": false,
+            "properties": {
+              "claim_id": {
+                "title": "Claim Id",
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "news_fact",
+                  "company_fact",
+                  "payment_fact",
+                  "bank_analysis",
+                  "ai_hypothesis"
+                ],
+                "title": "Kind",
+                "type": "string"
+              },
+              "source_refs": {
+                "items": {
+                  "pattern": "^(?:(?:news|payment|bank):[^:\\s]+|company:[^:\\s]+:[^:\\s]+)$",
+                  "type": "string"
+                },
+                "minItems": 1,
+                "title": "Source Refs",
+                "type": "array"
+              },
+              "text": {
+                "title": "Text",
+                "type": "string"
+              },
+              "uncertainty": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Uncertainty"
+              }
+            },
+            "required": [
+              "claim_id",
+              "kind",
+              "text",
+              "source_refs",
+              "uncertainty"
+            ],
+            "title": "Claim",
+            "type": "object"
+          },
+          "EvidenceLinkedItem": {
+            "additionalProperties": false,
+            "properties": {
+              "claim_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "title": "Claim Ids",
+                "type": "array"
+              },
+              "epistemic_status": {
+                "enum": [
+                  "supported",
+                  "hypothesis"
+                ],
+                "title": "Epistemic Status",
+                "type": "string"
+              },
+              "item_id": {
+                "title": "Item Id",
+                "type": "string"
+              },
+              "source_refs": {
+                "items": {
+                  "pattern": "^(?:(?:news|payment|bank):[^:\\s]+|company:[^:\\s]+:[^:\\s]+)$",
+                  "type": "string"
+                },
+                "minItems": 1,
+                "title": "Source Refs",
+                "type": "array"
+              },
+              "text": {
+                "title": "Text",
+                "type": "string"
+              }
+            },
+            "required": [
+              "item_id",
+              "text",
+              "claim_ids",
+              "source_refs",
+              "epistemic_status"
+            ],
+            "title": "EvidenceLinkedItem",
+            "type": "object"
+          },
+          "GraphHighlight": {
+            "additionalProperties": false,
+            "properties": {
+              "attention": {
+                "enum": [
+                  "flagged",
+                  "no_signal",
+                  "insufficient_data"
+                ],
+                "title": "Attention",
+                "type": "string"
+              },
+              "explanation": {
+                "$ref": "#/$defs/EvidenceLinkedItem"
+              },
+              "node_id": {
+                "title": "Node Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "node_id",
+              "attention",
+              "explanation"
+            ],
+            "title": "GraphHighlight",
+            "type": "object"
+          },
+          "TaskError": {
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "title": "TaskError",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "analysis_id": {
+            "title": "Analysis Id",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/TaskError"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "insight": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/BusinessInsight"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "llm_mode": {
+            "enum": [
+              "live",
+              "mock",
+              "replay"
+            ],
+            "title": "Llm Mode",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "planning",
+              "running",
+              "verifying",
+              "completed",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "analysis_id",
+          "status",
+          "llm_mode",
+          "insight",
+          "error",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "AnalysisStatus",
+        "type": "object"
+      },
+      "validation": {
+        "$defs": {
+          "BankPosition": {
+            "additionalProperties": false,
+            "properties": {
+              "claim_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Claim Ids",
+                "type": "array"
+              },
+              "evidence_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Evidence Ids",
+                "type": "array"
+              },
+              "status": {
+                "enum": [
+                  "supported",
+                  "not_found"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "summary": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Summary"
+              }
+            },
+            "required": [
+              "status",
+              "summary",
+              "claim_ids",
+              "evidence_ids"
+            ],
+            "title": "BankPosition",
+            "type": "object"
+          },
+          "BusinessInsight": {
+            "additionalProperties": false,
+            "properties": {
+              "analysis_id": {
+                "title": "Analysis Id",
+                "type": "string"
+              },
+              "bank_position": {
+                "$ref": "#/$defs/BankPosition"
+              },
+              "claims": {
+                "items": {
+                  "$ref": "#/$defs/Claim"
+                },
+                "title": "Claims",
+                "type": "array"
+              },
+              "company_id": {
+                "title": "Company Id",
+                "type": "string"
+              },
+              "event_summary": {
+                "$ref": "#/$defs/EvidenceLinkedItem"
+              },
+              "generated_at": {
+                "format": "date-time",
+                "title": "Generated At",
+                "type": "string"
+              },
+              "graph_highlights": {
+                "items": {
+                  "$ref": "#/$defs/GraphHighlight"
+                },
+                "title": "Graph Highlights",
+                "type": "array"
+              },
+              "limitations": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Limitations",
+                "type": "array"
+              },
+              "llm_mode": {
+                "enum": [
+                  "live",
+                  "mock",
+                  "replay"
+                ],
+                "title": "Llm Mode",
+                "type": "string"
+              },
+              "news_id": {
+                "title": "News Id",
+                "type": "string"
+              },
+              "opportunities": {
+                "items": {
+                  "$ref": "#/$defs/EvidenceLinkedItem"
+                },
+                "title": "Opportunities",
+                "type": "array"
+              },
+              "possible_actions": {
+                "items": {
+                  "$ref": "#/$defs/EvidenceLinkedItem"
+                },
+                "title": "Possible Actions",
+                "type": "array"
+              },
+              "risks": {
+                "items": {
+                  "$ref": "#/$defs/EvidenceLinkedItem"
+                },
+                "title": "Risks",
+                "type": "array"
+              },
+              "role": {
+                "enum": [
+                  "ceo",
+                  "cfo"
+                ],
+                "title": "Role",
+                "type": "string"
+              },
+              "scope": {
+                "enum": [
+                  "company",
+                  "group"
+                ],
+                "title": "Scope",
+                "type": "string"
+              },
+              "why_relevant": {
+                "$ref": "#/$defs/EvidenceLinkedItem"
+              }
+            },
+            "required": [
+              "analysis_id",
+              "company_id",
+              "scope",
+              "role",
+              "news_id",
+              "event_summary",
+              "why_relevant",
+              "risks",
+              "opportunities",
+              "possible_actions",
+              "claims",
+              "bank_position",
+              "limitations",
+              "graph_highlights",
+              "generated_at",
+              "llm_mode"
+            ],
+            "title": "BusinessInsight",
+            "type": "object"
+          },
+          "Claim": {
+            "additionalProperties": false,
+            "properties": {
+              "claim_id": {
+                "title": "Claim Id",
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "news_fact",
+                  "company_fact",
+                  "payment_fact",
+                  "bank_analysis",
+                  "ai_hypothesis"
+                ],
+                "title": "Kind",
+                "type": "string"
+              },
+              "source_refs": {
+                "items": {
+                  "pattern": "^(?:(?:news|payment|bank):[^:\\s]+|company:[^:\\s]+:[^:\\s]+)$",
+                  "type": "string"
+                },
+                "minItems": 1,
+                "title": "Source Refs",
+                "type": "array"
+              },
+              "text": {
+                "title": "Text",
+                "type": "string"
+              },
+              "uncertainty": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Uncertainty"
+              }
+            },
+            "required": [
+              "claim_id",
+              "kind",
+              "text",
+              "source_refs",
+              "uncertainty"
+            ],
+            "title": "Claim",
+            "type": "object"
+          },
+          "EvidenceLinkedItem": {
+            "additionalProperties": false,
+            "properties": {
+              "claim_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "title": "Claim Ids",
+                "type": "array"
+              },
+              "epistemic_status": {
+                "enum": [
+                  "supported",
+                  "hypothesis"
+                ],
+                "title": "Epistemic Status",
+                "type": "string"
+              },
+              "item_id": {
+                "title": "Item Id",
+                "type": "string"
+              },
+              "source_refs": {
+                "items": {
+                  "pattern": "^(?:(?:news|payment|bank):[^:\\s]+|company:[^:\\s]+:[^:\\s]+)$",
+                  "type": "string"
+                },
+                "minItems": 1,
+                "title": "Source Refs",
+                "type": "array"
+              },
+              "text": {
+                "title": "Text",
+                "type": "string"
+              }
+            },
+            "required": [
+              "item_id",
+              "text",
+              "claim_ids",
+              "source_refs",
+              "epistemic_status"
+            ],
+            "title": "EvidenceLinkedItem",
+            "type": "object"
+          },
+          "GraphHighlight": {
+            "additionalProperties": false,
+            "properties": {
+              "attention": {
+                "enum": [
+                  "flagged",
+                  "no_signal",
+                  "insufficient_data"
+                ],
+                "title": "Attention",
+                "type": "string"
+              },
+              "explanation": {
+                "$ref": "#/$defs/EvidenceLinkedItem"
+              },
+              "node_id": {
+                "title": "Node Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "node_id",
+              "attention",
+              "explanation"
+            ],
+            "title": "GraphHighlight",
+            "type": "object"
+          },
+          "TaskError": {
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "title": "TaskError",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "analysis_id": {
+            "title": "Analysis Id",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/TaskError"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "insight": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/BusinessInsight"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "llm_mode": {
+            "enum": [
+              "live",
+              "mock",
+              "replay"
+            ],
+            "title": "Llm Mode",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "planning",
+              "running",
+              "verifying",
+              "completed",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "analysis_id",
+          "status",
+          "llm_mode",
+          "insight",
+          "error",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "AnalysisStatus",
+        "type": "object"
+      }
+    },
+    "BankEvidence": {
+      "serialization": {
+        "additionalProperties": false,
+        "properties": {
+          "chunk_index": {
+            "minimum": 0,
+            "title": "Chunk Index",
+            "type": "integer"
+          },
+          "document_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Document Date"
+          },
+          "document_id": {
+            "title": "Document Id",
+            "type": "string"
+          },
+          "document_title": {
+            "title": "Document Title",
+            "type": "string"
+          },
+          "evidence_id": {
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "extraction_method": {
+            "enum": [
+              "ocr",
+              "text_layer"
+            ],
+            "title": "Extraction Method",
+            "type": "string"
+          },
+          "page_number": {
+            "minimum": 1,
+            "title": "Page Number",
+            "type": "integer"
+          },
+          "review_status": {
+            "enum": [
+              "unreviewed",
+              "reviewed",
+              "rejected"
+            ],
+            "title": "Review Status",
+            "type": "string"
+          },
+          "source_kind": {
+            "const": "bank_pdf",
+            "title": "Source Kind",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "document_id",
+          "document_title",
+          "document_date",
+          "page_number",
+          "chunk_index",
+          "text",
+          "extraction_method",
+          "review_status",
+          "source_kind"
+        ],
+        "title": "BankEvidence",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "properties": {
+          "chunk_index": {
+            "minimum": 0,
+            "title": "Chunk Index",
+            "type": "integer"
+          },
+          "document_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Document Date"
+          },
+          "document_id": {
+            "title": "Document Id",
+            "type": "string"
+          },
+          "document_title": {
+            "title": "Document Title",
+            "type": "string"
+          },
+          "evidence_id": {
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "extraction_method": {
+            "enum": [
+              "ocr",
+              "text_layer"
+            ],
+            "title": "Extraction Method",
+            "type": "string"
+          },
+          "page_number": {
+            "minimum": 1,
+            "title": "Page Number",
+            "type": "integer"
+          },
+          "review_status": {
+            "enum": [
+              "unreviewed",
+              "reviewed",
+              "rejected"
+            ],
+            "title": "Review Status",
+            "type": "string"
+          },
+          "source_kind": {
+            "const": "bank_pdf",
+            "title": "Source Kind",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "document_id",
+          "document_title",
+          "document_date",
+          "page_number",
+          "chunk_index",
+          "text",
+          "extraction_method",
+          "review_status",
+          "source_kind"
+        ],
+        "title": "BankEvidence",
+        "type": "object"
+      }
+    },
+    "BankPosition": {
+      "serialization": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Claim Ids",
+            "type": "array"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "supported",
+              "not_found"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          }
+        },
+        "required": [
+          "status",
+          "summary",
+          "claim_ids",
+          "evidence_ids"
+        ],
+        "title": "BankPosition",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Claim Ids",
+            "type": "array"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "supported",
+              "not_found"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          }
+        },
+        "required": [
+          "status",
+          "summary",
+          "claim_ids",
+          "evidence_ids"
+        ],
+        "title": "BankPosition",
+        "type": "object"
+      }
+    },
+    "BusinessInsight": {
+      "serialization": {
+        "$defs": {
+          "BankPosition": {
+            "additionalProperties": false,
+            "properties": {
+              "claim_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Claim Ids",
+                "type": "array"
+              },
+              "evidence_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Evidence Ids",
+                "type": "array"
+              },
+              "status": {
+                "enum": [
+                  "supported",
+                  "not_found"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "summary": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Summary"
+              }
+            },
+            "required": [
+              "status",
+              "summary",
+              "claim_ids",
+              "evidence_ids"
+            ],
+            "title": "BankPosition",
+            "type": "object"
+          },
+          "Claim": {
+            "additionalProperties": false,
+            "properties": {
+              "claim_id": {
+                "title": "Claim Id",
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "news_fact",
+                  "company_fact",
+                  "payment_fact",
+                  "bank_analysis",
+                  "ai_hypothesis"
+                ],
+                "title": "Kind",
+                "type": "string"
+              },
+              "source_refs": {
+                "items": {
+                  "pattern": "^(?:(?:news|payment|bank):[^:\\s]+|company:[^:\\s]+:[^:\\s]+)$",
+                  "type": "string"
+                },
+                "minItems": 1,
+                "title": "Source Refs",
+                "type": "array"
+              },
+              "text": {
+                "title": "Text",
+                "type": "string"
+              },
+              "uncertainty": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Uncertainty"
+              }
+            },
+            "required": [
+              "claim_id",
+              "kind",
+              "text",
+              "source_refs",
+              "uncertainty"
+            ],
+            "title": "Claim",
+            "type": "object"
+          },
+          "EvidenceLinkedItem": {
+            "additionalProperties": false,
+            "properties": {
+              "claim_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "title": "Claim Ids",
+                "type": "array"
+              },
+              "epistemic_status": {
+                "enum": [
+                  "supported",
+                  "hypothesis"
+                ],
+                "title": "Epistemic Status",
+                "type": "string"
+              },
+              "item_id": {
+                "title": "Item Id",
+                "type": "string"
+              },
+              "source_refs": {
+                "items": {
+                  "pattern": "^(?:(?:news|payment|bank):[^:\\s]+|company:[^:\\s]+:[^:\\s]+)$",
+                  "type": "string"
+                },
+                "minItems": 1,
+                "title": "Source Refs",
+                "type": "array"
+              },
+              "text": {
+                "title": "Text",
+                "type": "string"
+              }
+            },
+            "required": [
+              "item_id",
+              "text",
+              "claim_ids",
+              "source_refs",
+              "epistemic_status"
+            ],
+            "title": "EvidenceLinkedItem",
+            "type": "object"
+          },
+          "GraphHighlight": {
+            "additionalProperties": false,
+            "properties": {
+              "attention": {
+                "enum": [
+                  "flagged",
+                  "no_signal",
+                  "insufficient_data"
+                ],
+                "title": "Attention",
+                "type": "string"
+              },
+              "explanation": {
+                "$ref": "#/$defs/EvidenceLinkedItem"
+              },
+              "node_id": {
+                "title": "Node Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "node_id",
+              "attention",
+              "explanation"
+            ],
+            "title": "GraphHighlight",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "analysis_id": {
+            "title": "Analysis Id",
+            "type": "string"
+          },
+          "bank_position": {
+            "$ref": "#/$defs/BankPosition"
+          },
+          "claims": {
+            "items": {
+              "$ref": "#/$defs/Claim"
+            },
+            "title": "Claims",
+            "type": "array"
+          },
+          "company_id": {
+            "title": "Company Id",
+            "type": "string"
+          },
+          "event_summary": {
+            "$ref": "#/$defs/EvidenceLinkedItem"
+          },
+          "generated_at": {
+            "format": "date-time",
+            "title": "Generated At",
+            "type": "string"
+          },
+          "graph_highlights": {
+            "items": {
+              "$ref": "#/$defs/GraphHighlight"
+            },
+            "title": "Graph Highlights",
+            "type": "array"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "llm_mode": {
+            "enum": [
+              "live",
+              "mock",
+              "replay"
+            ],
+            "title": "Llm Mode",
+            "type": "string"
+          },
+          "news_id": {
+            "title": "News Id",
+            "type": "string"
+          },
+          "opportunities": {
+            "items": {
+              "$ref": "#/$defs/EvidenceLinkedItem"
+            },
+            "title": "Opportunities",
+            "type": "array"
+          },
+          "possible_actions": {
+            "items": {
+              "$ref": "#/$defs/EvidenceLinkedItem"
+            },
+            "title": "Possible Actions",
+            "type": "array"
+          },
+          "risks": {
+            "items": {
+              "$ref": "#/$defs/EvidenceLinkedItem"
+            },
+            "title": "Risks",
+            "type": "array"
+          },
+          "role": {
+            "enum": [
+              "ceo",
+              "cfo"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "scope": {
+            "enum": [
+              "company",
+              "group"
+            ],
+            "title": "Scope",
+            "type": "string"
+          },
+          "why_relevant": {
+            "$ref": "#/$defs/EvidenceLinkedItem"
+          }
+        },
+        "required": [
+          "analysis_id",
+          "company_id",
+          "scope",
+          "role",
+          "news_id",
+          "event_summary",
+          "why_relevant",
+          "risks",
+          "opportunities",
+          "possible_actions",
+          "claims",
+          "bank_position",
+          "limitations",
+          "graph_highlights",
+          "generated_at",
+          "llm_mode"
+        ],
+        "title": "BusinessInsight",
+        "type": "object"
+      },
+      "validation": {
+        "$defs": {
+          "BankPosition": {
+            "additionalProperties": false,
+            "properties": {
+              "claim_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Claim Ids",
+                "type": "array"
+              },
+              "evidence_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Evidence Ids",
+                "type": "array"
+              },
+              "status": {
+                "enum": [
+                  "supported",
+                  "not_found"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "summary": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Summary"
+              }
+            },
+            "required": [
+              "status",
+              "summary",
+              "claim_ids",
+              "evidence_ids"
+            ],
+            "title": "BankPosition",
+            "type": "object"
+          },
+          "Claim": {
+            "additionalProperties": false,
+            "properties": {
+              "claim_id": {
+                "title": "Claim Id",
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "news_fact",
+                  "company_fact",
+                  "payment_fact",
+                  "bank_analysis",
+                  "ai_hypothesis"
+                ],
+                "title": "Kind",
+                "type": "string"
+              },
+              "source_refs": {
+                "items": {
+                  "pattern": "^(?:(?:news|payment|bank):[^:\\s]+|company:[^:\\s]+:[^:\\s]+)$",
+                  "type": "string"
+                },
+                "minItems": 1,
+                "title": "Source Refs",
+                "type": "array"
+              },
+              "text": {
+                "title": "Text",
+                "type": "string"
+              },
+              "uncertainty": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Uncertainty"
+              }
+            },
+            "required": [
+              "claim_id",
+              "kind",
+              "text",
+              "source_refs",
+              "uncertainty"
+            ],
+            "title": "Claim",
+            "type": "object"
+          },
+          "EvidenceLinkedItem": {
+            "additionalProperties": false,
+            "properties": {
+              "claim_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "title": "Claim Ids",
+                "type": "array"
+              },
+              "epistemic_status": {
+                "enum": [
+                  "supported",
+                  "hypothesis"
+                ],
+                "title": "Epistemic Status",
+                "type": "string"
+              },
+              "item_id": {
+                "title": "Item Id",
+                "type": "string"
+              },
+              "source_refs": {
+                "items": {
+                  "pattern": "^(?:(?:news|payment|bank):[^:\\s]+|company:[^:\\s]+:[^:\\s]+)$",
+                  "type": "string"
+                },
+                "minItems": 1,
+                "title": "Source Refs",
+                "type": "array"
+              },
+              "text": {
+                "title": "Text",
+                "type": "string"
+              }
+            },
+            "required": [
+              "item_id",
+              "text",
+              "claim_ids",
+              "source_refs",
+              "epistemic_status"
+            ],
+            "title": "EvidenceLinkedItem",
+            "type": "object"
+          },
+          "GraphHighlight": {
+            "additionalProperties": false,
+            "properties": {
+              "attention": {
+                "enum": [
+                  "flagged",
+                  "no_signal",
+                  "insufficient_data"
+                ],
+                "title": "Attention",
+                "type": "string"
+              },
+              "explanation": {
+                "$ref": "#/$defs/EvidenceLinkedItem"
+              },
+              "node_id": {
+                "title": "Node Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "node_id",
+              "attention",
+              "explanation"
+            ],
+            "title": "GraphHighlight",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "analysis_id": {
+            "title": "Analysis Id",
+            "type": "string"
+          },
+          "bank_position": {
+            "$ref": "#/$defs/BankPosition"
+          },
+          "claims": {
+            "items": {
+              "$ref": "#/$defs/Claim"
+            },
+            "title": "Claims",
+            "type": "array"
+          },
+          "company_id": {
+            "title": "Company Id",
+            "type": "string"
+          },
+          "event_summary": {
+            "$ref": "#/$defs/EvidenceLinkedItem"
+          },
+          "generated_at": {
+            "format": "date-time",
+            "title": "Generated At",
+            "type": "string"
+          },
+          "graph_highlights": {
+            "items": {
+              "$ref": "#/$defs/GraphHighlight"
+            },
+            "title": "Graph Highlights",
+            "type": "array"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "llm_mode": {
+            "enum": [
+              "live",
+              "mock",
+              "replay"
+            ],
+            "title": "Llm Mode",
+            "type": "string"
+          },
+          "news_id": {
+            "title": "News Id",
+            "type": "string"
+          },
+          "opportunities": {
+            "items": {
+              "$ref": "#/$defs/EvidenceLinkedItem"
+            },
+            "title": "Opportunities",
+            "type": "array"
+          },
+          "possible_actions": {
+            "items": {
+              "$ref": "#/$defs/EvidenceLinkedItem"
+            },
+            "title": "Possible Actions",
+            "type": "array"
+          },
+          "risks": {
+            "items": {
+              "$ref": "#/$defs/EvidenceLinkedItem"
+            },
+            "title": "Risks",
+            "type": "array"
+          },
+          "role": {
+            "enum": [
+              "ceo",
+              "cfo"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "scope": {
+            "enum": [
+              "company",
+              "group"
+            ],
+            "title": "Scope",
+            "type": "string"
+          },
+          "why_relevant": {
+            "$ref": "#/$defs/EvidenceLinkedItem"
+          }
+        },
+        "required": [
+          "analysis_id",
+          "company_id",
+          "scope",
+          "role",
+          "news_id",
+          "event_summary",
+          "why_relevant",
+          "risks",
+          "opportunities",
+          "possible_actions",
+          "claims",
+          "bank_position",
+          "limitations",
+          "graph_highlights",
+          "generated_at",
+          "llm_mode"
+        ],
+        "title": "BusinessInsight",
+        "type": "object"
+      }
+    },
+    "Capabilities": {
+      "serialization": {
+        "additionalProperties": false,
+        "description": "What the server can do right now; never keys, provider URLs or model ids.",
+        "properties": {
+          "analysis_execution_mode": {
+            "enum": [
+              "disabled",
+              "mock",
+              "live"
+            ],
+            "title": "Analysis Execution Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "analysis_execution_mode"
+        ],
+        "title": "Capabilities",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "description": "What the server can do right now; never keys, provider URLs or model ids.",
+        "properties": {
+          "analysis_execution_mode": {
+            "enum": [
+              "disabled",
+              "mock",
+              "live"
+            ],
+            "title": "Analysis Execution Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "analysis_execution_mode"
+        ],
+        "title": "Capabilities",
+        "type": "object"
+      }
+    },
+    "Claim": {
+      "serialization": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_id": {
+            "title": "Claim Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "news_fact",
+              "company_fact",
+              "payment_fact",
+              "bank_analysis",
+              "ai_hypothesis"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "source_refs": {
+            "items": {
+              "pattern": "^(?:(?:news|payment|bank):[^:\\s]+|company:[^:\\s]+:[^:\\s]+)$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Source Refs",
+            "type": "array"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "uncertainty": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uncertainty"
+          }
+        },
+        "required": [
+          "claim_id",
+          "kind",
+          "text",
+          "source_refs",
+          "uncertainty"
+        ],
+        "title": "Claim",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_id": {
+            "title": "Claim Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "news_fact",
+              "company_fact",
+              "payment_fact",
+              "bank_analysis",
+              "ai_hypothesis"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "source_refs": {
+            "items": {
+              "pattern": "^(?:(?:news|payment|bank):[^:\\s]+|company:[^:\\s]+:[^:\\s]+)$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Source Refs",
+            "type": "array"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "uncertainty": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uncertainty"
+          }
+        },
+        "required": [
+          "claim_id",
+          "kind",
+          "text",
+          "source_refs",
+          "uncertainty"
+        ],
+        "title": "Claim",
+        "type": "object"
+      }
+    },
+    "CompaniesQuery": {
+      "serialization": {
+        "additionalProperties": false,
+        "properties": {
+          "large_only": {
+            "default": true,
+            "title": "Large Only",
+            "type": "boolean"
+          },
+          "limit": {
+            "default": 20,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "title": "CompaniesQuery",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "properties": {
+          "large_only": {
+            "default": true,
+            "title": "Large Only",
+            "type": "boolean"
+          },
+          "limit": {
+            "default": 20,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "title": "CompaniesQuery",
+        "type": "object"
+      }
+    },
+    "CompanyPage": {
+      "serialization": {
+        "$defs": {
+          "CompanyProfile": {
+            "additionalProperties": false,
+            "properties": {
+              "city": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "City"
+              },
+              "client_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Client Type"
+              },
+              "company_id": {
+                "title": "Company Id",
+                "type": "string"
+              },
+              "data_quality": {
+                "$ref": "#/$defs/DataQuality"
+              },
+              "display_name": {
+                "title": "Display Name",
+                "type": "string"
+              },
+              "employee_fns_band": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Employee Fns Band"
+              },
+              "employee_spark_band": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Employee Spark Band"
+              },
+              "fts_country_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Fts Country Name"
+              },
+              "fts_flag": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Fts Flag"
+              },
+              "group_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Group Id"
+              },
+              "is_large_business": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Is Large Business"
+              },
+              "okved_code": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Okved Code"
+              },
+              "okved_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Okved Name"
+              },
+              "product_flags": {
+                "$ref": "#/$defs/ProductFlags"
+              },
+              "region": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Region"
+              },
+              "revenue_amount": {
+                "anyOf": [
+                  {
+                    "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Revenue Amount"
+              }
+            },
+            "required": [
+              "company_id",
+              "display_name",
+              "group_id",
+              "client_type",
+              "okved_code",
+              "okved_name",
+              "revenue_amount",
+              "is_large_business",
+              "city",
+              "region",
+              "employee_fns_band",
+              "employee_spark_band",
+              "product_flags",
+              "fts_flag",
+              "fts_country_name",
+              "data_quality"
+            ],
+            "title": "CompanyProfile",
+            "type": "object"
+          },
+          "DataQuality": {
+            "additionalProperties": false,
+            "properties": {
+              "profile_complete": {
+                "title": "Profile Complete",
+                "type": "boolean"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              }
+            },
+            "required": [
+              "profile_complete",
+              "warnings"
+            ],
+            "title": "DataQuality",
+            "type": "object"
+          },
+          "ProductFlags": {
+            "additionalProperties": false,
+            "properties": {
+              "dep": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Dep"
+              },
+              "factoring": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Factoring"
+              },
+              "gar": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Gar"
+              },
+              "lea": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Lea"
+              },
+              "loa": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Loa"
+              },
+              "rko": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Rko"
+              },
+              "zpp": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Zpp"
+              }
+            },
+            "required": [
+              "rko",
+              "gar",
+              "loa",
+              "lea",
+              "dep",
+              "zpp",
+              "factoring"
+            ],
+            "title": "ProductFlags",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/CompanyProfile"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "Page[CompanyProfile]",
+        "type": "object"
+      },
+      "validation": {
+        "$defs": {
+          "CompanyProfile": {
+            "additionalProperties": false,
+            "properties": {
+              "city": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "City"
+              },
+              "client_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Client Type"
+              },
+              "company_id": {
+                "title": "Company Id",
+                "type": "string"
+              },
+              "data_quality": {
+                "$ref": "#/$defs/DataQuality"
+              },
+              "display_name": {
+                "title": "Display Name",
+                "type": "string"
+              },
+              "employee_fns_band": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Employee Fns Band"
+              },
+              "employee_spark_band": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Employee Spark Band"
+              },
+              "fts_country_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Fts Country Name"
+              },
+              "fts_flag": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Fts Flag"
+              },
+              "group_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Group Id"
+              },
+              "is_large_business": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Is Large Business"
+              },
+              "okved_code": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Okved Code"
+              },
+              "okved_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Okved Name"
+              },
+              "product_flags": {
+                "$ref": "#/$defs/ProductFlags"
+              },
+              "region": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Region"
+              },
+              "revenue_amount": {
+                "anyOf": [
+                  {
+                    "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Revenue Amount"
+              }
+            },
+            "required": [
+              "company_id",
+              "display_name",
+              "group_id",
+              "client_type",
+              "okved_code",
+              "okved_name",
+              "revenue_amount",
+              "is_large_business",
+              "city",
+              "region",
+              "employee_fns_band",
+              "employee_spark_band",
+              "product_flags",
+              "fts_flag",
+              "fts_country_name",
+              "data_quality"
+            ],
+            "title": "CompanyProfile",
+            "type": "object"
+          },
+          "DataQuality": {
+            "additionalProperties": false,
+            "properties": {
+              "profile_complete": {
+                "title": "Profile Complete",
+                "type": "boolean"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              }
+            },
+            "required": [
+              "profile_complete",
+              "warnings"
+            ],
+            "title": "DataQuality",
+            "type": "object"
+          },
+          "ProductFlags": {
+            "additionalProperties": false,
+            "properties": {
+              "dep": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Dep"
+              },
+              "factoring": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Factoring"
+              },
+              "gar": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Gar"
+              },
+              "lea": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Lea"
+              },
+              "loa": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Loa"
+              },
+              "rko": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Rko"
+              },
+              "zpp": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Zpp"
+              }
+            },
+            "required": [
+              "rko",
+              "gar",
+              "loa",
+              "lea",
+              "dep",
+              "zpp",
+              "factoring"
+            ],
+            "title": "ProductFlags",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/CompanyProfile"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "Page[CompanyProfile]",
+        "type": "object"
+      }
+    },
+    "CompanyProfile": {
+      "serialization": {
+        "$defs": {
+          "DataQuality": {
+            "additionalProperties": false,
+            "properties": {
+              "profile_complete": {
+                "title": "Profile Complete",
+                "type": "boolean"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              }
+            },
+            "required": [
+              "profile_complete",
+              "warnings"
+            ],
+            "title": "DataQuality",
+            "type": "object"
+          },
+          "ProductFlags": {
+            "additionalProperties": false,
+            "properties": {
+              "dep": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Dep"
+              },
+              "factoring": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Factoring"
+              },
+              "gar": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Gar"
+              },
+              "lea": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Lea"
+              },
+              "loa": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Loa"
+              },
+              "rko": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Rko"
+              },
+              "zpp": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Zpp"
+              }
+            },
+            "required": [
+              "rko",
+              "gar",
+              "loa",
+              "lea",
+              "dep",
+              "zpp",
+              "factoring"
+            ],
+            "title": "ProductFlags",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "client_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Client Type"
+          },
+          "company_id": {
+            "title": "Company Id",
+            "type": "string"
+          },
+          "data_quality": {
+            "$ref": "#/$defs/DataQuality"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "employee_fns_band": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Employee Fns Band"
+          },
+          "employee_spark_band": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Employee Spark Band"
+          },
+          "fts_country_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fts Country Name"
+          },
+          "fts_flag": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fts Flag"
+          },
+          "group_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group Id"
+          },
+          "is_large_business": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Large Business"
+          },
+          "okved_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Okved Code"
+          },
+          "okved_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Okved Name"
+          },
+          "product_flags": {
+            "$ref": "#/$defs/ProductFlags"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          },
+          "revenue_amount": {
+            "anyOf": [
+              {
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revenue Amount"
+          }
+        },
+        "required": [
+          "company_id",
+          "display_name",
+          "group_id",
+          "client_type",
+          "okved_code",
+          "okved_name",
+          "revenue_amount",
+          "is_large_business",
+          "city",
+          "region",
+          "employee_fns_band",
+          "employee_spark_band",
+          "product_flags",
+          "fts_flag",
+          "fts_country_name",
+          "data_quality"
+        ],
+        "title": "CompanyProfile",
+        "type": "object"
+      },
+      "validation": {
+        "$defs": {
+          "DataQuality": {
+            "additionalProperties": false,
+            "properties": {
+              "profile_complete": {
+                "title": "Profile Complete",
+                "type": "boolean"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              }
+            },
+            "required": [
+              "profile_complete",
+              "warnings"
+            ],
+            "title": "DataQuality",
+            "type": "object"
+          },
+          "ProductFlags": {
+            "additionalProperties": false,
+            "properties": {
+              "dep": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Dep"
+              },
+              "factoring": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Factoring"
+              },
+              "gar": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Gar"
+              },
+              "lea": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Lea"
+              },
+              "loa": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Loa"
+              },
+              "rko": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Rko"
+              },
+              "zpp": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Zpp"
+              }
+            },
+            "required": [
+              "rko",
+              "gar",
+              "loa",
+              "lea",
+              "dep",
+              "zpp",
+              "factoring"
+            ],
+            "title": "ProductFlags",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "client_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Client Type"
+          },
+          "company_id": {
+            "title": "Company Id",
+            "type": "string"
+          },
+          "data_quality": {
+            "$ref": "#/$defs/DataQuality"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "employee_fns_band": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Employee Fns Band"
+          },
+          "employee_spark_band": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Employee Spark Band"
+          },
+          "fts_country_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fts Country Name"
+          },
+          "fts_flag": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fts Flag"
+          },
+          "group_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group Id"
+          },
+          "is_large_business": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Large Business"
+          },
+          "okved_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Okved Code"
+          },
+          "okved_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Okved Name"
+          },
+          "product_flags": {
+            "$ref": "#/$defs/ProductFlags"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          },
+          "revenue_amount": {
+            "anyOf": [
+              {
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revenue Amount"
+          }
+        },
+        "required": [
+          "company_id",
+          "display_name",
+          "group_id",
+          "client_type",
+          "okved_code",
+          "okved_name",
+          "revenue_amount",
+          "is_large_business",
+          "city",
+          "region",
+          "employee_fns_band",
+          "employee_spark_band",
+          "product_flags",
+          "fts_flag",
+          "fts_country_name",
+          "data_quality"
+        ],
+        "title": "CompanyProfile",
+        "type": "object"
+      }
+    },
+    "CreateAnalysis": {
+      "serialization": {
+        "additionalProperties": false,
+        "properties": {
+          "company_id": {
+            "title": "Company Id",
+            "type": "string"
+          },
+          "news_id": {
+            "title": "News Id",
+            "type": "string"
+          },
+          "scope": {
+            "default": "company",
+            "enum": [
+              "company",
+              "group"
+            ],
+            "title": "Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "company_id",
+          "news_id"
+        ],
+        "title": "CreateAnalysis",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "properties": {
+          "company_id": {
+            "title": "Company Id",
+            "type": "string"
+          },
+          "news_id": {
+            "title": "News Id",
+            "type": "string"
+          },
+          "scope": {
+            "default": "company",
+            "enum": [
+              "company",
+              "group"
+            ],
+            "title": "Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "company_id",
+          "news_id"
+        ],
+        "title": "CreateAnalysis",
+        "type": "object"
+      }
+    },
+    "CreateQuestion": {
+      "serialization": {
+        "additionalProperties": false,
+        "properties": {
+          "question": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "title": "CreateQuestion",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "properties": {
+          "question": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "title": "CreateQuestion",
+        "type": "object"
+      }
+    },
+    "DataQuality": {
+      "serialization": {
+        "additionalProperties": false,
+        "properties": {
+          "profile_complete": {
+            "title": "Profile Complete",
+            "type": "boolean"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "profile_complete",
+          "warnings"
+        ],
+        "title": "DataQuality",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "properties": {
+          "profile_complete": {
+            "title": "Profile Complete",
+            "type": "boolean"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "profile_complete",
+          "warnings"
+        ],
+        "title": "DataQuality",
+        "type": "object"
+      }
+    },
+    "ErrorDetail": {
+      "serialization": {
+        "$defs": {
+          "ValidationIssue": {
+            "properties": {
+              "location": {
+                "enum": [
+                  "body",
+                  "query",
+                  "path",
+                  "header",
+                  "cookie",
+                  "request"
+                ],
+                "title": "Location",
+                "type": "string"
+              },
+              "message": {
+                "default": "Некорректные входные данные",
+                "title": "Message",
+                "type": "string"
+              }
+            },
+            "required": [
+              "location"
+            ],
+            "title": "ValidationIssue",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/$defs/ValidationIssue"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Details"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorDetail",
+        "type": "object"
+      },
+      "validation": {
+        "$defs": {
+          "ValidationIssue": {
+            "properties": {
+              "location": {
+                "enum": [
+                  "body",
+                  "query",
+                  "path",
+                  "header",
+                  "cookie",
+                  "request"
+                ],
+                "title": "Location",
+                "type": "string"
+              },
+              "message": {
+                "default": "Некорректные входные данные",
+                "title": "Message",
+                "type": "string"
+              }
+            },
+            "required": [
+              "location"
+            ],
+            "title": "ValidationIssue",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/$defs/ValidationIssue"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Details"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorDetail",
+        "type": "object"
+      }
+    },
+    "ErrorResponse": {
+      "serialization": {
+        "$defs": {
+          "ErrorDetail": {
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "details": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/ValidationIssue"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Details"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "title": "ErrorDetail",
+            "type": "object"
+          },
+          "ValidationIssue": {
+            "properties": {
+              "location": {
+                "enum": [
+                  "body",
+                  "query",
+                  "path",
+                  "header",
+                  "cookie",
+                  "request"
+                ],
+                "title": "Location",
+                "type": "string"
+              },
+              "message": {
+                "default": "Некорректные входные данные",
+                "title": "Message",
+                "type": "string"
+              }
+            },
+            "required": [
+              "location"
+            ],
+            "title": "ValidationIssue",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "error": {
+            "$ref": "#/$defs/ErrorDetail"
+          },
+          "request_id": {
+            "pattern": "^req_[0-9a-f]{32}$",
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error",
+          "request_id"
+        ],
+        "title": "ErrorResponse",
+        "type": "object"
+      },
+      "validation": {
+        "$defs": {
+          "ErrorDetail": {
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "details": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/ValidationIssue"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Details"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "title": "ErrorDetail",
+            "type": "object"
+          },
+          "ValidationIssue": {
+            "properties": {
+              "location": {
+                "enum": [
+                  "body",
+                  "query",
+                  "path",
+                  "header",
+                  "cookie",
+                  "request"
+                ],
+                "title": "Location",
+                "type": "string"
+              },
+              "message": {
+                "default": "Некорректные входные данные",
+                "title": "Message",
+                "type": "string"
+              }
+            },
+            "required": [
+              "location"
+            ],
+            "title": "ValidationIssue",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "error": {
+            "$ref": "#/$defs/ErrorDetail"
+          },
+          "request_id": {
+            "pattern": "^req_[0-9a-f]{32}$",
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error",
+          "request_id"
+        ],
+        "title": "ErrorResponse",
+        "type": "object"
+      }
+    },
+    "EvidenceLinkedItem": {
+      "serialization": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_ids": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Claim Ids",
+            "type": "array"
+          },
+          "epistemic_status": {
+            "enum": [
+              "supported",
+              "hypothesis"
+            ],
+            "title": "Epistemic Status",
+            "type": "string"
+          },
+          "item_id": {
+            "title": "Item Id",
+            "type": "string"
+          },
+          "source_refs": {
+            "items": {
+              "pattern": "^(?:(?:news|payment|bank):[^:\\s]+|company:[^:\\s]+:[^:\\s]+)$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Source Refs",
+            "type": "array"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "item_id",
+          "text",
+          "claim_ids",
+          "source_refs",
+          "epistemic_status"
+        ],
+        "title": "EvidenceLinkedItem",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_ids": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Claim Ids",
+            "type": "array"
+          },
+          "epistemic_status": {
+            "enum": [
+              "supported",
+              "hypothesis"
+            ],
+            "title": "Epistemic Status",
+            "type": "string"
+          },
+          "item_id": {
+            "title": "Item Id",
+            "type": "string"
+          },
+          "source_refs": {
+            "items": {
+              "pattern": "^(?:(?:news|payment|bank):[^:\\s]+|company:[^:\\s]+:[^:\\s]+)$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Source Refs",
+            "type": "array"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "item_id",
+          "text",
+          "claim_ids",
+          "source_refs",
+          "epistemic_status"
+        ],
+        "title": "EvidenceLinkedItem",
+        "type": "object"
+      }
+    },
+    "FinancialLink": {
+      "serialization": {
+        "additionalProperties": false,
+        "properties": {
+          "beneficiary_id": {
+            "title": "Beneficiary Id",
+            "type": "string"
+          },
+          "edge_id": {
+            "title": "Edge Id",
+            "type": "string"
+          },
+          "pay_amount": {
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$",
+            "title": "Pay Amount",
+            "type": "string"
+          },
+          "pay_count": {
+            "minimum": 0,
+            "title": "Pay Count",
+            "type": "integer"
+          },
+          "payer_id": {
+            "title": "Payer Id",
+            "type": "string"
+          },
+          "record_count": {
+            "minimum": 0,
+            "title": "Record Count",
+            "type": "integer"
+          },
+          "source": {
+            "const": "payments_csv",
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "edge_id",
+          "payer_id",
+          "beneficiary_id",
+          "pay_amount",
+          "pay_count",
+          "record_count",
+          "source"
+        ],
+        "title": "FinancialLink",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "properties": {
+          "beneficiary_id": {
+            "title": "Beneficiary Id",
+            "type": "string"
+          },
+          "edge_id": {
+            "title": "Edge Id",
+            "type": "string"
+          },
+          "pay_amount": {
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$",
+            "title": "Pay Amount",
+            "type": "string"
+          },
+          "pay_count": {
+            "minimum": 0,
+            "title": "Pay Count",
+            "type": "integer"
+          },
+          "payer_id": {
+            "title": "Payer Id",
+            "type": "string"
+          },
+          "record_count": {
+            "minimum": 0,
+            "title": "Record Count",
+            "type": "integer"
+          },
+          "source": {
+            "const": "payments_csv",
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "edge_id",
+          "payer_id",
+          "beneficiary_id",
+          "pay_amount",
+          "pay_count",
+          "record_count",
+          "source"
+        ],
+        "title": "FinancialLink",
+        "type": "object"
+      }
+    },
+    "GraphEdge": {
+      "serialization": {
+        "additionalProperties": false,
+        "properties": {
+          "edge_id": {
+            "title": "Edge Id",
+            "type": "string"
+          },
+          "is_intra_group": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Intra Group"
+          },
+          "pay_amount": {
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$",
+            "title": "Pay Amount",
+            "type": "string"
+          },
+          "pay_count": {
+            "minimum": 0,
+            "title": "Pay Count",
+            "type": "integer"
+          },
+          "reason_refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reason Refs",
+            "type": "array"
+          },
+          "record_count": {
+            "minimum": 0,
+            "title": "Record Count",
+            "type": "integer"
+          },
+          "source": {
+            "const": "payments_csv",
+            "title": "Source",
+            "type": "string"
+          },
+          "source_node_id": {
+            "title": "Source Node Id",
+            "type": "string"
+          },
+          "target_node_id": {
+            "title": "Target Node Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "edge_id",
+          "source_node_id",
+          "target_node_id",
+          "pay_amount",
+          "pay_count",
+          "record_count",
+          "is_intra_group",
+          "source",
+          "reason_refs"
+        ],
+        "title": "GraphEdge",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "properties": {
+          "edge_id": {
+            "title": "Edge Id",
+            "type": "string"
+          },
+          "is_intra_group": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Intra Group"
+          },
+          "pay_amount": {
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$",
+            "title": "Pay Amount",
+            "type": "string"
+          },
+          "pay_count": {
+            "minimum": 0,
+            "title": "Pay Count",
+            "type": "integer"
+          },
+          "reason_refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reason Refs",
+            "type": "array"
+          },
+          "record_count": {
+            "minimum": 0,
+            "title": "Record Count",
+            "type": "integer"
+          },
+          "source": {
+            "const": "payments_csv",
+            "title": "Source",
+            "type": "string"
+          },
+          "source_node_id": {
+            "title": "Source Node Id",
+            "type": "string"
+          },
+          "target_node_id": {
+            "title": "Target Node Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "edge_id",
+          "source_node_id",
+          "target_node_id",
+          "pay_amount",
+          "pay_count",
+          "record_count",
+          "is_intra_group",
+          "source",
+          "reason_refs"
+        ],
+        "title": "GraphEdge",
+        "type": "object"
+      }
+    },
+    "GraphHighlight": {
+      "serialization": {
+        "$defs": {
+          "EvidenceLinkedItem": {
+            "additionalProperties": false,
+            "properties": {
+              "claim_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "title": "Claim Ids",
+                "type": "array"
+              },
+              "epistemic_status": {
+                "enum": [
+                  "supported",
+                  "hypothesis"
+                ],
+                "title": "Epistemic Status",
+                "type": "string"
+              },
+              "item_id": {
+                "title": "Item Id",
+                "type": "string"
+              },
+              "source_refs": {
+                "items": {
+                  "pattern": "^(?:(?:news|payment|bank):[^:\\s]+|company:[^:\\s]+:[^:\\s]+)$",
+                  "type": "string"
+                },
+                "minItems": 1,
+                "title": "Source Refs",
+                "type": "array"
+              },
+              "text": {
+                "title": "Text",
+                "type": "string"
+              }
+            },
+            "required": [
+              "item_id",
+              "text",
+              "claim_ids",
+              "source_refs",
+              "epistemic_status"
+            ],
+            "title": "EvidenceLinkedItem",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "attention": {
+            "enum": [
+              "flagged",
+              "no_signal",
+              "insufficient_data"
+            ],
+            "title": "Attention",
+            "type": "string"
+          },
+          "explanation": {
+            "$ref": "#/$defs/EvidenceLinkedItem"
+          },
+          "node_id": {
+            "title": "Node Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "node_id",
+          "attention",
+          "explanation"
+        ],
+        "title": "GraphHighlight",
+        "type": "object"
+      },
+      "validation": {
+        "$defs": {
+          "EvidenceLinkedItem": {
+            "additionalProperties": false,
+            "properties": {
+              "claim_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "title": "Claim Ids",
+                "type": "array"
+              },
+              "epistemic_status": {
+                "enum": [
+                  "supported",
+                  "hypothesis"
+                ],
+                "title": "Epistemic Status",
+                "type": "string"
+              },
+              "item_id": {
+                "title": "Item Id",
+                "type": "string"
+              },
+              "source_refs": {
+                "items": {
+                  "pattern": "^(?:(?:news|payment|bank):[^:\\s]+|company:[^:\\s]+:[^:\\s]+)$",
+                  "type": "string"
+                },
+                "minItems": 1,
+                "title": "Source Refs",
+                "type": "array"
+              },
+              "text": {
+                "title": "Text",
+                "type": "string"
+              }
+            },
+            "required": [
+              "item_id",
+              "text",
+              "claim_ids",
+              "source_refs",
+              "epistemic_status"
+            ],
+            "title": "EvidenceLinkedItem",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "attention": {
+            "enum": [
+              "flagged",
+              "no_signal",
+              "insufficient_data"
+            ],
+            "title": "Attention",
+            "type": "string"
+          },
+          "explanation": {
+            "$ref": "#/$defs/EvidenceLinkedItem"
+          },
+          "node_id": {
+            "title": "Node Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "node_id",
+          "attention",
+          "explanation"
+        ],
+        "title": "GraphHighlight",
+        "type": "object"
+      }
+    },
+    "GraphNode": {
+      "serialization": {
+        "additionalProperties": false,
+        "properties": {
+          "attention": {
+            "enum": [
+              "not_assessed",
+              "flagged",
+              "no_signal",
+              "insufficient_data"
+            ],
+            "title": "Attention",
+            "type": "string"
+          },
+          "company_id": {
+            "title": "Company Id",
+            "type": "string"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "group_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group Id"
+          },
+          "node_id": {
+            "title": "Node Id",
+            "type": "string"
+          },
+          "profile_available": {
+            "title": "Profile Available",
+            "type": "boolean"
+          },
+          "reason_refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reason Refs",
+            "type": "array"
+          }
+        },
+        "required": [
+          "node_id",
+          "company_id",
+          "display_name",
+          "profile_available",
+          "group_id",
+          "attention",
+          "reason_refs"
+        ],
+        "title": "GraphNode",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "properties": {
+          "attention": {
+            "enum": [
+              "not_assessed",
+              "flagged",
+              "no_signal",
+              "insufficient_data"
+            ],
+            "title": "Attention",
+            "type": "string"
+          },
+          "company_id": {
+            "title": "Company Id",
+            "type": "string"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "group_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group Id"
+          },
+          "node_id": {
+            "title": "Node Id",
+            "type": "string"
+          },
+          "profile_available": {
+            "title": "Profile Available",
+            "type": "boolean"
+          },
+          "reason_refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reason Refs",
+            "type": "array"
+          }
+        },
+        "required": [
+          "node_id",
+          "company_id",
+          "display_name",
+          "profile_available",
+          "group_id",
+          "attention",
+          "reason_refs"
+        ],
+        "title": "GraphNode",
+        "type": "object"
+      }
+    },
+    "GraphQuery": {
+      "serialization": {
+        "additionalProperties": false,
+        "properties": {
+          "analysis_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Analysis Id"
+          },
+          "limit": {
+            "default": 10,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "scope": {
+            "default": "company",
+            "enum": [
+              "company",
+              "group"
+            ],
+            "title": "Scope",
+            "type": "string"
+          }
+        },
+        "title": "GraphQuery",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "properties": {
+          "analysis_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Analysis Id"
+          },
+          "limit": {
+            "default": 10,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "scope": {
+            "default": "company",
+            "enum": [
+              "company",
+              "group"
+            ],
+            "title": "Scope",
+            "type": "string"
+          }
+        },
+        "title": "GraphQuery",
+        "type": "object"
+      }
+    },
+    "GraphResponse": {
+      "serialization": {
+        "$defs": {
+          "GraphEdge": {
+            "additionalProperties": false,
+            "properties": {
+              "edge_id": {
+                "title": "Edge Id",
+                "type": "string"
+              },
+              "is_intra_group": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Is Intra Group"
+              },
+              "pay_amount": {
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$",
+                "title": "Pay Amount",
+                "type": "string"
+              },
+              "pay_count": {
+                "minimum": 0,
+                "title": "Pay Count",
+                "type": "integer"
+              },
+              "reason_refs": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Reason Refs",
+                "type": "array"
+              },
+              "record_count": {
+                "minimum": 0,
+                "title": "Record Count",
+                "type": "integer"
+              },
+              "source": {
+                "const": "payments_csv",
+                "title": "Source",
+                "type": "string"
+              },
+              "source_node_id": {
+                "title": "Source Node Id",
+                "type": "string"
+              },
+              "target_node_id": {
+                "title": "Target Node Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "edge_id",
+              "source_node_id",
+              "target_node_id",
+              "pay_amount",
+              "pay_count",
+              "record_count",
+              "is_intra_group",
+              "source",
+              "reason_refs"
+            ],
+            "title": "GraphEdge",
+            "type": "object"
+          },
+          "GraphNode": {
+            "additionalProperties": false,
+            "properties": {
+              "attention": {
+                "enum": [
+                  "not_assessed",
+                  "flagged",
+                  "no_signal",
+                  "insufficient_data"
+                ],
+                "title": "Attention",
+                "type": "string"
+              },
+              "company_id": {
+                "title": "Company Id",
+                "type": "string"
+              },
+              "display_name": {
+                "title": "Display Name",
+                "type": "string"
+              },
+              "group_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Group Id"
+              },
+              "node_id": {
+                "title": "Node Id",
+                "type": "string"
+              },
+              "profile_available": {
+                "title": "Profile Available",
+                "type": "boolean"
+              },
+              "reason_refs": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Reason Refs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "node_id",
+              "company_id",
+              "display_name",
+              "profile_available",
+              "group_id",
+              "attention",
+              "reason_refs"
+            ],
+            "title": "GraphNode",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "analysis_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Analysis Id"
+          },
+          "center_company_id": {
+            "title": "Center Company Id",
+            "type": "string"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/$defs/GraphEdge"
+            },
+            "title": "Edges",
+            "type": "array"
+          },
+          "group_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group Id"
+          },
+          "has_more": {
+            "title": "Has More",
+            "type": "boolean"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/$defs/GraphNode"
+            },
+            "title": "Nodes",
+            "type": "array"
+          },
+          "returned_edges": {
+            "minimum": 0,
+            "title": "Returned Edges",
+            "type": "integer"
+          },
+          "scope": {
+            "enum": [
+              "company",
+              "group"
+            ],
+            "title": "Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "center_company_id",
+          "scope",
+          "group_id",
+          "nodes",
+          "edges",
+          "returned_edges",
+          "has_more",
+          "analysis_id"
+        ],
+        "title": "GraphResponse",
+        "type": "object"
+      },
+      "validation": {
+        "$defs": {
+          "GraphEdge": {
+            "additionalProperties": false,
+            "properties": {
+              "edge_id": {
+                "title": "Edge Id",
+                "type": "string"
+              },
+              "is_intra_group": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Is Intra Group"
+              },
+              "pay_amount": {
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$",
+                "title": "Pay Amount",
+                "type": "string"
+              },
+              "pay_count": {
+                "minimum": 0,
+                "title": "Pay Count",
+                "type": "integer"
+              },
+              "reason_refs": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Reason Refs",
+                "type": "array"
+              },
+              "record_count": {
+                "minimum": 0,
+                "title": "Record Count",
+                "type": "integer"
+              },
+              "source": {
+                "const": "payments_csv",
+                "title": "Source",
+                "type": "string"
+              },
+              "source_node_id": {
+                "title": "Source Node Id",
+                "type": "string"
+              },
+              "target_node_id": {
+                "title": "Target Node Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "edge_id",
+              "source_node_id",
+              "target_node_id",
+              "pay_amount",
+              "pay_count",
+              "record_count",
+              "is_intra_group",
+              "source",
+              "reason_refs"
+            ],
+            "title": "GraphEdge",
+            "type": "object"
+          },
+          "GraphNode": {
+            "additionalProperties": false,
+            "properties": {
+              "attention": {
+                "enum": [
+                  "not_assessed",
+                  "flagged",
+                  "no_signal",
+                  "insufficient_data"
+                ],
+                "title": "Attention",
+                "type": "string"
+              },
+              "company_id": {
+                "title": "Company Id",
+                "type": "string"
+              },
+              "display_name": {
+                "title": "Display Name",
+                "type": "string"
+              },
+              "group_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Group Id"
+              },
+              "node_id": {
+                "title": "Node Id",
+                "type": "string"
+              },
+              "profile_available": {
+                "title": "Profile Available",
+                "type": "boolean"
+              },
+              "reason_refs": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Reason Refs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "node_id",
+              "company_id",
+              "display_name",
+              "profile_available",
+              "group_id",
+              "attention",
+              "reason_refs"
+            ],
+            "title": "GraphNode",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "analysis_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Analysis Id"
+          },
+          "center_company_id": {
+            "title": "Center Company Id",
+            "type": "string"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/$defs/GraphEdge"
+            },
+            "title": "Edges",
+            "type": "array"
+          },
+          "group_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group Id"
+          },
+          "has_more": {
+            "title": "Has More",
+            "type": "boolean"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/$defs/GraphNode"
+            },
+            "title": "Nodes",
+            "type": "array"
+          },
+          "returned_edges": {
+            "minimum": 0,
+            "title": "Returned Edges",
+            "type": "integer"
+          },
+          "scope": {
+            "enum": [
+              "company",
+              "group"
+            ],
+            "title": "Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "center_company_id",
+          "scope",
+          "group_id",
+          "nodes",
+          "edges",
+          "returned_edges",
+          "has_more",
+          "analysis_id"
+        ],
+        "title": "GraphResponse",
+        "type": "object"
+      }
+    },
+    "HealthResponse": {
+      "serialization": {
+        "properties": {
+          "status": {
+            "const": "ok",
+            "default": "ok",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "validation": {
+        "properties": {
+          "status": {
+            "const": "ok",
+            "default": "ok",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "title": "HealthResponse",
+        "type": "object"
+      }
+    },
+    "JobAccepted": {
+      "serialization": {
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "title": "Job Id",
+            "type": "string"
+          },
+          "status": {
+            "const": "queued",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "status"
+        ],
+        "title": "JobAccepted",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "title": "Job Id",
+            "type": "string"
+          },
+          "status": {
+            "const": "queued",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "status"
+        ],
+        "title": "JobAccepted",
+        "type": "object"
+      }
+    },
+    "JobStatus": {
+      "serialization": {
+        "$defs": {
+          "JsonValue": {},
+          "TaskError": {
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "title": "TaskError",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/TaskError"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "job_id": {
+            "title": "Job Id",
+            "type": "string"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/$defs/JsonValue"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "status",
+          "result",
+          "error"
+        ],
+        "title": "JobStatus",
+        "type": "object"
+      },
+      "validation": {
+        "$defs": {
+          "JsonValue": {},
+          "TaskError": {
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "title": "TaskError",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/TaskError"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "job_id": {
+            "title": "Job Id",
+            "type": "string"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/$defs/JsonValue"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "status",
+          "result",
+          "error"
+        ],
+        "title": "JobStatus",
+        "type": "object"
+      }
+    },
+    "NewsImportRequest": {
+      "serialization": {
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "NewsImportRequest",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "NewsImportRequest",
+        "type": "object"
+      }
+    },
+    "NewsItem": {
+      "serialization": {
+        "additionalProperties": false,
+        "properties": {
+          "body_text": {
+            "title": "Body Text",
+            "type": "string"
+          },
+          "content_fingerprint": {
+            "title": "Content Fingerprint",
+            "type": "string"
+          },
+          "fetched_at": {
+            "format": "date-time",
+            "title": "Fetched At",
+            "type": "string"
+          },
+          "news_id": {
+            "title": "News Id",
+            "type": "string"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "source_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Name"
+          },
+          "source_url": {
+            "title": "Source Url",
+            "type": "string"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "topics": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Topics",
+            "type": "array"
+          }
+        },
+        "required": [
+          "news_id",
+          "title",
+          "body_text",
+          "source_url",
+          "source_name",
+          "published_at",
+          "fetched_at",
+          "summary",
+          "topics",
+          "content_fingerprint"
+        ],
+        "title": "NewsItem",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "properties": {
+          "body_text": {
+            "title": "Body Text",
+            "type": "string"
+          },
+          "content_fingerprint": {
+            "title": "Content Fingerprint",
+            "type": "string"
+          },
+          "fetched_at": {
+            "format": "date-time",
+            "title": "Fetched At",
+            "type": "string"
+          },
+          "news_id": {
+            "title": "News Id",
+            "type": "string"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "source_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Name"
+          },
+          "source_url": {
+            "title": "Source Url",
+            "type": "string"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "topics": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Topics",
+            "type": "array"
+          }
+        },
+        "required": [
+          "news_id",
+          "title",
+          "body_text",
+          "source_url",
+          "source_name",
+          "published_at",
+          "fetched_at",
+          "summary",
+          "topics",
+          "content_fingerprint"
+        ],
+        "title": "NewsItem",
+        "type": "object"
+      }
+    },
+    "NewsPage": {
+      "serialization": {
+        "$defs": {
+          "NewsItem": {
+            "additionalProperties": false,
+            "properties": {
+              "body_text": {
+                "title": "Body Text",
+                "type": "string"
+              },
+              "content_fingerprint": {
+                "title": "Content Fingerprint",
+                "type": "string"
+              },
+              "fetched_at": {
+                "format": "date-time",
+                "title": "Fetched At",
+                "type": "string"
+              },
+              "news_id": {
+                "title": "News Id",
+                "type": "string"
+              },
+              "published_at": {
+                "anyOf": [
+                  {
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Published At"
+              },
+              "source_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Source Name"
+              },
+              "source_url": {
+                "title": "Source Url",
+                "type": "string"
+              },
+              "summary": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Summary"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "topics": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Topics",
+                "type": "array"
+              }
+            },
+            "required": [
+              "news_id",
+              "title",
+              "body_text",
+              "source_url",
+              "source_name",
+              "published_at",
+              "fetched_at",
+              "summary",
+              "topics",
+              "content_fingerprint"
+            ],
+            "title": "NewsItem",
+            "type": "object"
+          },
+          "RankedNews": {
+            "additionalProperties": false,
+            "properties": {
+              "company_id": {
+                "title": "Company Id",
+                "type": "string"
+              },
+              "news": {
+                "$ref": "#/$defs/NewsItem"
+              },
+              "rank_score": {
+                "maximum": 16,
+                "minimum": 0,
+                "title": "Rank Score",
+                "type": "integer"
+              },
+              "ranking_version": {
+                "const": "ranker_v1",
+                "title": "Ranking Version",
+                "type": "string"
+              },
+              "relevance_level": {
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ],
+                "title": "Relevance Level",
+                "type": "string"
+              },
+              "relevance_reasons": {
+                "items": {
+                  "$ref": "#/$defs/RelevanceReason"
+                },
+                "title": "Relevance Reasons",
+                "type": "array"
+              },
+              "role": {
+                "enum": [
+                  "ceo",
+                  "cfo"
+                ],
+                "title": "Role",
+                "type": "string"
+              }
+            },
+            "required": [
+              "news",
+              "relevance_level",
+              "rank_score",
+              "ranking_version",
+              "relevance_reasons",
+              "company_id",
+              "role"
+            ],
+            "title": "RankedNews",
+            "type": "object"
+          },
+          "RelevanceReason": {
+            "additionalProperties": false,
+            "properties": {
+              "explanation": {
+                "title": "Explanation",
+                "type": "string"
+              },
+              "feature": {
+                "enum": [
+                  "industry_match",
+                  "product_match",
+                  "counterparty_match",
+                  "region_match",
+                  "role_priority",
+                  "freshness"
+                ],
+                "title": "Feature",
+                "type": "string"
+              },
+              "points": {
+                "maximum": 4,
+                "minimum": 0,
+                "title": "Points",
+                "type": "integer"
+              },
+              "source_ref": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Source Ref"
+              }
+            },
+            "required": [
+              "feature",
+              "explanation",
+              "source_ref",
+              "points"
+            ],
+            "title": "RelevanceReason",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/RankedNews"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "ranking_as_of": {
+            "format": "date-time",
+            "title": "Ranking As Of",
+            "type": "string"
+          },
+          "ranking_version": {
+            "const": "ranker_v1",
+            "title": "Ranking Version",
+            "type": "string"
+          },
+          "total": {
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset",
+          "ranking_as_of",
+          "ranking_version"
+        ],
+        "title": "NewsPage",
+        "type": "object"
+      },
+      "validation": {
+        "$defs": {
+          "NewsItem": {
+            "additionalProperties": false,
+            "properties": {
+              "body_text": {
+                "title": "Body Text",
+                "type": "string"
+              },
+              "content_fingerprint": {
+                "title": "Content Fingerprint",
+                "type": "string"
+              },
+              "fetched_at": {
+                "format": "date-time",
+                "title": "Fetched At",
+                "type": "string"
+              },
+              "news_id": {
+                "title": "News Id",
+                "type": "string"
+              },
+              "published_at": {
+                "anyOf": [
+                  {
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Published At"
+              },
+              "source_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Source Name"
+              },
+              "source_url": {
+                "title": "Source Url",
+                "type": "string"
+              },
+              "summary": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Summary"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "topics": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Topics",
+                "type": "array"
+              }
+            },
+            "required": [
+              "news_id",
+              "title",
+              "body_text",
+              "source_url",
+              "source_name",
+              "published_at",
+              "fetched_at",
+              "summary",
+              "topics",
+              "content_fingerprint"
+            ],
+            "title": "NewsItem",
+            "type": "object"
+          },
+          "RankedNews": {
+            "additionalProperties": false,
+            "properties": {
+              "company_id": {
+                "title": "Company Id",
+                "type": "string"
+              },
+              "news": {
+                "$ref": "#/$defs/NewsItem"
+              },
+              "rank_score": {
+                "maximum": 16,
+                "minimum": 0,
+                "title": "Rank Score",
+                "type": "integer"
+              },
+              "ranking_version": {
+                "const": "ranker_v1",
+                "title": "Ranking Version",
+                "type": "string"
+              },
+              "relevance_level": {
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ],
+                "title": "Relevance Level",
+                "type": "string"
+              },
+              "relevance_reasons": {
+                "items": {
+                  "$ref": "#/$defs/RelevanceReason"
+                },
+                "title": "Relevance Reasons",
+                "type": "array"
+              },
+              "role": {
+                "enum": [
+                  "ceo",
+                  "cfo"
+                ],
+                "title": "Role",
+                "type": "string"
+              }
+            },
+            "required": [
+              "news",
+              "relevance_level",
+              "rank_score",
+              "ranking_version",
+              "relevance_reasons",
+              "company_id",
+              "role"
+            ],
+            "title": "RankedNews",
+            "type": "object"
+          },
+          "RelevanceReason": {
+            "additionalProperties": false,
+            "properties": {
+              "explanation": {
+                "title": "Explanation",
+                "type": "string"
+              },
+              "feature": {
+                "enum": [
+                  "industry_match",
+                  "product_match",
+                  "counterparty_match",
+                  "region_match",
+                  "role_priority",
+                  "freshness"
+                ],
+                "title": "Feature",
+                "type": "string"
+              },
+              "points": {
+                "maximum": 4,
+                "minimum": 0,
+                "title": "Points",
+                "type": "integer"
+              },
+              "source_ref": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Source Ref"
+              }
+            },
+            "required": [
+              "feature",
+              "explanation",
+              "source_ref",
+              "points"
+            ],
+            "title": "RelevanceReason",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/RankedNews"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "ranking_as_of": {
+            "format": "date-time",
+            "title": "Ranking As Of",
+            "type": "string"
+          },
+          "ranking_version": {
+            "const": "ranker_v1",
+            "title": "Ranking Version",
+            "type": "string"
+          },
+          "total": {
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset",
+          "ranking_as_of",
+          "ranking_version"
+        ],
+        "title": "NewsPage",
+        "type": "object"
+      }
+    },
+    "NewsQuery": {
+      "serialization": {
+        "additionalProperties": false,
+        "properties": {
+          "company_id": {
+            "title": "Company Id",
+            "type": "string"
+          },
+          "limit": {
+            "default": 20,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "ranking_as_of": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Ranking As Of"
+          },
+          "scope": {
+            "default": "company",
+            "enum": [
+              "company",
+              "group"
+            ],
+            "title": "Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "company_id"
+        ],
+        "title": "NewsQuery",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "properties": {
+          "company_id": {
+            "title": "Company Id",
+            "type": "string"
+          },
+          "limit": {
+            "default": 20,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "ranking_as_of": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Ranking As Of"
+          },
+          "scope": {
+            "default": "company",
+            "enum": [
+              "company",
+              "group"
+            ],
+            "title": "Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "company_id"
+        ],
+        "title": "NewsQuery",
+        "type": "object"
+      }
+    },
+    "NewsRankingQuery": {
+      "serialization": {
+        "additionalProperties": false,
+        "description": "GET /news/{news_id}/ranking: one feed row, same snapshot rules as NewsQuery.",
+        "properties": {
+          "company_id": {
+            "title": "Company Id",
+            "type": "string"
+          },
+          "ranking_as_of": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Ranking As Of"
+          },
+          "scope": {
+            "default": "company",
+            "enum": [
+              "company",
+              "group"
+            ],
+            "title": "Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "company_id"
+        ],
+        "title": "NewsRankingQuery",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "description": "GET /news/{news_id}/ranking: one feed row, same snapshot rules as NewsQuery.",
+        "properties": {
+          "company_id": {
+            "title": "Company Id",
+            "type": "string"
+          },
+          "ranking_as_of": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Ranking As Of"
+          },
+          "scope": {
+            "default": "company",
+            "enum": [
+              "company",
+              "group"
+            ],
+            "title": "Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "company_id"
+        ],
+        "title": "NewsRankingQuery",
+        "type": "object"
+      }
+    },
+    "NewsRefreshRequest": {
+      "serialization": {
+        "additionalProperties": false,
+        "properties": {
+          "source_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Ids"
+          }
+        },
+        "required": [
+          "source_ids"
+        ],
+        "title": "NewsRefreshRequest",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "properties": {
+          "source_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Ids"
+          }
+        },
+        "required": [
+          "source_ids"
+        ],
+        "title": "NewsRefreshRequest",
+        "type": "object"
+      }
+    },
+    "NewsRefreshResult": {
+      "serialization": {
+        "additionalProperties": false,
+        "properties": {
+          "duplicates": {
+            "minimum": 0,
+            "title": "Duplicates",
+            "type": "integer"
+          },
+          "failed": {
+            "minimum": 0,
+            "title": "Failed",
+            "type": "integer"
+          },
+          "imported": {
+            "minimum": 0,
+            "title": "Imported",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "imported",
+          "duplicates",
+          "failed"
+        ],
+        "title": "NewsRefreshResult",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "properties": {
+          "duplicates": {
+            "minimum": 0,
+            "title": "Duplicates",
+            "type": "integer"
+          },
+          "failed": {
+            "minimum": 0,
+            "title": "Failed",
+            "type": "integer"
+          },
+          "imported": {
+            "minimum": 0,
+            "title": "Imported",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "imported",
+          "duplicates",
+          "failed"
+        ],
+        "title": "NewsRefreshResult",
+        "type": "object"
+      }
+    },
+    "PageQuery": {
+      "serialization": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "default": 20,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "title": "PageQuery",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "default": 20,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "title": "PageQuery",
+        "type": "object"
+      }
+    },
+    "ProductFlags": {
+      "serialization": {
+        "additionalProperties": false,
+        "properties": {
+          "dep": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dep"
+          },
+          "factoring": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Factoring"
+          },
+          "gar": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gar"
+          },
+          "lea": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lea"
+          },
+          "loa": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loa"
+          },
+          "rko": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rko"
+          },
+          "zpp": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zpp"
+          }
+        },
+        "required": [
+          "rko",
+          "gar",
+          "loa",
+          "lea",
+          "dep",
+          "zpp",
+          "factoring"
+        ],
+        "title": "ProductFlags",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "properties": {
+          "dep": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dep"
+          },
+          "factoring": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Factoring"
+          },
+          "gar": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gar"
+          },
+          "lea": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lea"
+          },
+          "loa": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loa"
+          },
+          "rko": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rko"
+          },
+          "zpp": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zpp"
+          }
+        },
+        "required": [
+          "rko",
+          "gar",
+          "loa",
+          "lea",
+          "dep",
+          "zpp",
+          "factoring"
+        ],
+        "title": "ProductFlags",
+        "type": "object"
+      }
+    },
+    "QuestionStatus": {
+      "serialization": {
+        "$defs": {
+          "TaskError": {
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "title": "TaskError",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "analysis_id": {
+            "title": "Analysis Id",
+            "type": "string"
+          },
+          "answer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer"
+          },
+          "claim_refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Claim Refs",
+            "type": "array"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/TaskError"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "question": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          },
+          "question_id": {
+            "title": "Question Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question_id",
+          "analysis_id",
+          "status",
+          "question",
+          "answer",
+          "claim_refs",
+          "error"
+        ],
+        "title": "QuestionStatus",
+        "type": "object"
+      },
+      "validation": {
+        "$defs": {
+          "TaskError": {
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "title": "Code",
+                "type": "string"
+              },
+              "message": {
+                "title": "Message",
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "title": "TaskError",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "analysis_id": {
+            "title": "Analysis Id",
+            "type": "string"
+          },
+          "answer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer"
+          },
+          "claim_refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Claim Refs",
+            "type": "array"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/TaskError"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "question": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          },
+          "question_id": {
+            "title": "Question Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question_id",
+          "analysis_id",
+          "status",
+          "question",
+          "answer",
+          "claim_refs",
+          "error"
+        ],
+        "title": "QuestionStatus",
+        "type": "object"
+      }
+    },
+    "RankedNews": {
+      "serialization": {
+        "$defs": {
+          "NewsItem": {
+            "additionalProperties": false,
+            "properties": {
+              "body_text": {
+                "title": "Body Text",
+                "type": "string"
+              },
+              "content_fingerprint": {
+                "title": "Content Fingerprint",
+                "type": "string"
+              },
+              "fetched_at": {
+                "format": "date-time",
+                "title": "Fetched At",
+                "type": "string"
+              },
+              "news_id": {
+                "title": "News Id",
+                "type": "string"
+              },
+              "published_at": {
+                "anyOf": [
+                  {
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Published At"
+              },
+              "source_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Source Name"
+              },
+              "source_url": {
+                "title": "Source Url",
+                "type": "string"
+              },
+              "summary": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Summary"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "topics": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Topics",
+                "type": "array"
+              }
+            },
+            "required": [
+              "news_id",
+              "title",
+              "body_text",
+              "source_url",
+              "source_name",
+              "published_at",
+              "fetched_at",
+              "summary",
+              "topics",
+              "content_fingerprint"
+            ],
+            "title": "NewsItem",
+            "type": "object"
+          },
+          "RelevanceReason": {
+            "additionalProperties": false,
+            "properties": {
+              "explanation": {
+                "title": "Explanation",
+                "type": "string"
+              },
+              "feature": {
+                "enum": [
+                  "industry_match",
+                  "product_match",
+                  "counterparty_match",
+                  "region_match",
+                  "role_priority",
+                  "freshness"
+                ],
+                "title": "Feature",
+                "type": "string"
+              },
+              "points": {
+                "maximum": 4,
+                "minimum": 0,
+                "title": "Points",
+                "type": "integer"
+              },
+              "source_ref": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Source Ref"
+              }
+            },
+            "required": [
+              "feature",
+              "explanation",
+              "source_ref",
+              "points"
+            ],
+            "title": "RelevanceReason",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "company_id": {
+            "title": "Company Id",
+            "type": "string"
+          },
+          "news": {
+            "$ref": "#/$defs/NewsItem"
+          },
+          "rank_score": {
+            "maximum": 16,
+            "minimum": 0,
+            "title": "Rank Score",
+            "type": "integer"
+          },
+          "ranking_version": {
+            "const": "ranker_v1",
+            "title": "Ranking Version",
+            "type": "string"
+          },
+          "relevance_level": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Relevance Level",
+            "type": "string"
+          },
+          "relevance_reasons": {
+            "items": {
+              "$ref": "#/$defs/RelevanceReason"
+            },
+            "title": "Relevance Reasons",
+            "type": "array"
+          },
+          "role": {
+            "enum": [
+              "ceo",
+              "cfo"
+            ],
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "news",
+          "relevance_level",
+          "rank_score",
+          "ranking_version",
+          "relevance_reasons",
+          "company_id",
+          "role"
+        ],
+        "title": "RankedNews",
+        "type": "object"
+      },
+      "validation": {
+        "$defs": {
+          "NewsItem": {
+            "additionalProperties": false,
+            "properties": {
+              "body_text": {
+                "title": "Body Text",
+                "type": "string"
+              },
+              "content_fingerprint": {
+                "title": "Content Fingerprint",
+                "type": "string"
+              },
+              "fetched_at": {
+                "format": "date-time",
+                "title": "Fetched At",
+                "type": "string"
+              },
+              "news_id": {
+                "title": "News Id",
+                "type": "string"
+              },
+              "published_at": {
+                "anyOf": [
+                  {
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Published At"
+              },
+              "source_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Source Name"
+              },
+              "source_url": {
+                "title": "Source Url",
+                "type": "string"
+              },
+              "summary": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Summary"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "topics": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Topics",
+                "type": "array"
+              }
+            },
+            "required": [
+              "news_id",
+              "title",
+              "body_text",
+              "source_url",
+              "source_name",
+              "published_at",
+              "fetched_at",
+              "summary",
+              "topics",
+              "content_fingerprint"
+            ],
+            "title": "NewsItem",
+            "type": "object"
+          },
+          "RelevanceReason": {
+            "additionalProperties": false,
+            "properties": {
+              "explanation": {
+                "title": "Explanation",
+                "type": "string"
+              },
+              "feature": {
+                "enum": [
+                  "industry_match",
+                  "product_match",
+                  "counterparty_match",
+                  "region_match",
+                  "role_priority",
+                  "freshness"
+                ],
+                "title": "Feature",
+                "type": "string"
+              },
+              "points": {
+                "maximum": 4,
+                "minimum": 0,
+                "title": "Points",
+                "type": "integer"
+              },
+              "source_ref": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Source Ref"
+              }
+            },
+            "required": [
+              "feature",
+              "explanation",
+              "source_ref",
+              "points"
+            ],
+            "title": "RelevanceReason",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "company_id": {
+            "title": "Company Id",
+            "type": "string"
+          },
+          "news": {
+            "$ref": "#/$defs/NewsItem"
+          },
+          "rank_score": {
+            "maximum": 16,
+            "minimum": 0,
+            "title": "Rank Score",
+            "type": "integer"
+          },
+          "ranking_version": {
+            "const": "ranker_v1",
+            "title": "Ranking Version",
+            "type": "string"
+          },
+          "relevance_level": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Relevance Level",
+            "type": "string"
+          },
+          "relevance_reasons": {
+            "items": {
+              "$ref": "#/$defs/RelevanceReason"
+            },
+            "title": "Relevance Reasons",
+            "type": "array"
+          },
+          "role": {
+            "enum": [
+              "ceo",
+              "cfo"
+            ],
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "news",
+          "relevance_level",
+          "rank_score",
+          "ranking_version",
+          "relevance_reasons",
+          "company_id",
+          "role"
+        ],
+        "title": "RankedNews",
+        "type": "object"
+      }
+    },
+    "RelevanceReason": {
+      "serialization": {
+        "additionalProperties": false,
+        "properties": {
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "feature": {
+            "enum": [
+              "industry_match",
+              "product_match",
+              "counterparty_match",
+              "region_match",
+              "role_priority",
+              "freshness"
+            ],
+            "title": "Feature",
+            "type": "string"
+          },
+          "points": {
+            "maximum": 4,
+            "minimum": 0,
+            "title": "Points",
+            "type": "integer"
+          },
+          "source_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Ref"
+          }
+        },
+        "required": [
+          "feature",
+          "explanation",
+          "source_ref",
+          "points"
+        ],
+        "title": "RelevanceReason",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "properties": {
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "feature": {
+            "enum": [
+              "industry_match",
+              "product_match",
+              "counterparty_match",
+              "region_match",
+              "role_priority",
+              "freshness"
+            ],
+            "title": "Feature",
+            "type": "string"
+          },
+          "points": {
+            "maximum": 4,
+            "minimum": 0,
+            "title": "Points",
+            "type": "integer"
+          },
+          "source_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Ref"
+          }
+        },
+        "required": [
+          "feature",
+          "explanation",
+          "source_ref",
+          "points"
+        ],
+        "title": "RelevanceReason",
+        "type": "object"
+      }
+    },
+    "TaskError": {
+      "serialization": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "TaskError",
+        "type": "object"
+      },
+      "validation": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "TaskError",
+        "type": "object"
+      }
+    },
+    "TraceResponse": {
+      "serialization": {
+        "$defs": {
+          "AgentTrace": {
+            "additionalProperties": false,
+            "properties": {
+              "analysis_id": {
+                "title": "Analysis Id",
+                "type": "string"
+              },
+              "error_code": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Error Code"
+              },
+              "finished_at": {
+                "anyOf": [
+                  {
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Finished At"
+              },
+              "phase": {
+                "enum": [
+                  "planning",
+                  "tool_call",
+                  "verification",
+                  "revision",
+                  "finalization"
+                ],
+                "title": "Phase",
+                "type": "string"
+              },
+              "source_refs": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Source Refs",
+                "type": "array"
+              },
+              "started_at": {
+                "format": "date-time",
+                "title": "Started At",
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "started",
+                  "succeeded",
+                  "failed"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "step_index": {
+                "minimum": 0,
+                "title": "Step Index",
+                "type": "integer"
+              },
+              "summary": {
+                "title": "Summary",
+                "type": "string"
+              },
+              "tool_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Tool Name"
+              },
+              "trace_id": {
+                "title": "Trace Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "trace_id",
+              "analysis_id",
+              "step_index",
+              "phase",
+              "tool_name",
+              "status",
+              "summary",
+              "source_refs",
+              "started_at",
+              "finished_at",
+              "error_code"
+            ],
+            "title": "AgentTrace",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/AgentTrace"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "TraceResponse",
+        "type": "object"
+      },
+      "validation": {
+        "$defs": {
+          "AgentTrace": {
+            "additionalProperties": false,
+            "properties": {
+              "analysis_id": {
+                "title": "Analysis Id",
+                "type": "string"
+              },
+              "error_code": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Error Code"
+              },
+              "finished_at": {
+                "anyOf": [
+                  {
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Finished At"
+              },
+              "phase": {
+                "enum": [
+                  "planning",
+                  "tool_call",
+                  "verification",
+                  "revision",
+                  "finalization"
+                ],
+                "title": "Phase",
+                "type": "string"
+              },
+              "source_refs": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Source Refs",
+                "type": "array"
+              },
+              "started_at": {
+                "format": "date-time",
+                "title": "Started At",
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "started",
+                  "succeeded",
+                  "failed"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "step_index": {
+                "minimum": 0,
+                "title": "Step Index",
+                "type": "integer"
+              },
+              "summary": {
+                "title": "Summary",
+                "type": "string"
+              },
+              "tool_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Tool Name"
+              },
+              "trace_id": {
+                "title": "Trace Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "trace_id",
+              "analysis_id",
+              "step_index",
+              "phase",
+              "tool_name",
+              "status",
+              "summary",
+              "source_refs",
+              "started_at",
+              "finished_at",
+              "error_code"
+            ],
+            "title": "AgentTrace",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/AgentTrace"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "TraceResponse",
+        "type": "object"
+      }
+    },
+    "ValidationIssue": {
+      "serialization": {
+        "properties": {
+          "location": {
+            "enum": [
+              "body",
+              "query",
+              "path",
+              "header",
+              "cookie",
+              "request"
+            ],
+            "title": "Location",
+            "type": "string"
+          },
+          "message": {
+            "default": "Некорректные входные данные",
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "location"
+        ],
+        "title": "ValidationIssue",
+        "type": "object"
+      },
+      "validation": {
+        "properties": {
+          "location": {
+            "enum": [
+              "body",
+              "query",
+              "path",
+              "header",
+              "cookie",
+              "request"
+            ],
+            "title": "Location",
+            "type": "string"
+          },
+          "message": {
+            "default": "Некорректные входные данные",
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "location"
+        ],
+        "title": "ValidationIssue",
+        "type": "object"
+      }
+    }
+  }
+}

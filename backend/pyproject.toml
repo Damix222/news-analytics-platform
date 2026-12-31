@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alfa-hack-backend"
+version = "0.1.0"
+description = "Minimal HTTP foundation for Alfa Hack 2026"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "fastapi==0.135.1",
+    "pydantic==2.12.5",
+    "uvicorn==0.41.0",
+    "tzdata==2025.2",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.0.2", "httpx==0.28.1"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-config --strict-markers"
+
+[tool.setuptools.package-data]
+"app.modules.bank_analytics" = ["review_web/*.html", "review_web/*.js", "review_web/*.css"]
+

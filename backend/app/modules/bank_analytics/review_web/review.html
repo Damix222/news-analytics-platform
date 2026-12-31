@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BANK-01 · Личная проверка PDF</title><link rel="stylesheet" href="/review.css"></head>
+<body><header><div><span class="eyebrow">BANK-01 · этап 2Б</span><h1>Сверка PDF и текста</h1><p id="progress" aria-live="polite">Загрузка кандидатов…</p></div><div id="counts"></div></header>
+<p class="notice">Это личный QA. PASS не меняет статус в банковском индексе. Приёмка подтверждённых BankEvidence остаётся за Яриком.</p>
+<div class="navigation"><label for="candidate">Фрагмент</label><select id="candidate"></select><button id="next" type="button">Следующий фрагмент →</button><a id="export">Журнал для Ярика · JSON</a></div>
+<main><section class="source"><div class="source-heading"><div><h2>Оригинал PDF</h2><p id="source-title"></p></div><a id="original-pdf" target="_blank" rel="noreferrer">Открыть крупно ↗</a></div>
+<div class="zoom"><span id="page-label"></span><button id="zoom-out" type="button" aria-label="Уменьшить страницу">−</button><output id="zoom-value">100%</output><button id="zoom-in" type="button" aria-label="Увеличить страницу">+</button></div>
+<div class="page-scroll"><img id="pdf-page" alt="Исходная страница PDF — локальный рендер оригинала"></div><p id="preview-error" class="hint" hidden>Изображение не загрузилось. Нажмите «Открыть крупно», чтобы посмотреть оригинальный PDF.</p><p class="hint">Если встроенный просмотр недоступен, нажмите «Открыть крупно». Сверяйте именно оригинальный PDF.</p></section>
+<section class="review"><div class="review-title"><h2 id="candidate-title">Кандидат</h2><span id="status" class="badge">PENDING</span></div>
+<p id="manual-warning" class="manual" hidden>Ручная транскрипция · не OCR. Даже локальный PASS не делает этот фрагмент публичным BankEvidence. Для DTO потребуется настоящее OCR и отдельная приёмка.</p>
+<p id="document-meta" class="hint"></p><h3>Исходный извлечённый текст</h3><div id="original-text" class="extracted"></div>
+<details class="metadata-box"><summary>candidate_id, evidence_id и контрольные суммы</summary><dl id="metadata"></dl></details><details><summary>Числа, контекст и замечания извлечения</summary><pre id="context"></pre></details>
+<label for="corrected">Текст для сверки / исправления</label><textarea id="corrected" rows="9" maxlength="30000"></textarea>
+<p class="hint">После изменения текста сначала сохраните FIX. Затем заново сверьте исправление и отдельно подтвердите PASS.</p>
+<label for="comment">Комментарий · обязателен для FIX и REJECT</label><textarea id="comment" rows="3" maxlength="10000"></textarea>
+<label for="reviewer">Кто проверяет</label><input id="reviewer" maxlength="120" autocomplete="name" placeholder="Введите своё имя — оно не заполнено заранее">
+<fieldset><legend>Результат личной проверки</legend><div class="decisions"><button type="button" data-status="PASS" aria-pressed="false">PASS · совпадает</button><button type="button" data-status="FIX" aria-pressed="false">FIX · нужна правка</button><button type="button" data-status="REJECT" aria-pressed="false">REJECT · непригоден</button></div></fieldset>
+<label class="attestation"><input type="checkbox" id="attestation"><span id="attestation-text">Я лично сверила этот фрагмент с исходной страницей PDF, включая числа, даты, отрицания и контекст</span></label>
+<div class="save-row"><button id="save" type="button" disabled>Сохранить решение</button><button id="reset" type="button">Отменить несохранённые правки</button></div>
+<p id="message" role="status" aria-live="polite"></p><details id="history-box"><summary>История решений по фрагменту</summary><div id="history"></div></details></section></main>
+<footer>Непроверенные материалы не подтверждают позицию банка. Исходная SQLite и export этапа 2A не изменяются.</footer><script src="/review.js"></script></body></html>

@@ -1,0 +1,9 @@
+{
+  "job_id": "job_demo_001",
+  "status": "failed",
+  "result": null,
+  "error": {
+    "code": "llm_quota_exhausted",
+    "message": "Синтетический пример исчерпанной квоты"
+  }
+}

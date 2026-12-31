@@ -1,0 +1,10 @@
+{
+  "job_id": "job_demo_001",
+  "status": "completed",
+  "result": {
+    "imported": 3,
+    "duplicates": 1,
+    "failed": 0
+  },
+  "error": null
+}

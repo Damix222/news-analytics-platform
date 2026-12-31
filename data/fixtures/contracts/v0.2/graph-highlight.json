@@ -1,0 +1,15 @@
+{
+  "node_id": "U_DEMO_MISSING",
+  "attention": "insufficient_data",
+  "explanation": {
+    "item_id": "item_demo_graph",
+    "text": "Синтетический элемент для тестирования provenance",
+    "claim_ids": [
+      "claim_demo_payment"
+    ],
+    "source_refs": [
+      "payment:edge_demo_001"
+    ],
+    "epistemic_status": "supported"
+  }
+}

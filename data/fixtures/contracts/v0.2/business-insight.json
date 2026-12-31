@@ -1,0 +1,128 @@
+{
+  "analysis_id": "analysis_demo_001",
+  "company_id": "U_DEMO_001",
+  "scope": "company",
+  "role": "cfo",
+  "news_id": "news_demo_001",
+  "event_summary": {
+    "item_id": "item_demo_event",
+    "text": "Синтетический элемент для тестирования provenance",
+    "claim_ids": [
+      "claim_demo_news"
+    ],
+    "source_refs": [
+      "news:news_demo_001"
+    ],
+    "epistemic_status": "supported"
+  },
+  "why_relevant": {
+    "item_id": "item_demo_relevance",
+    "text": "Синтетический элемент для тестирования provenance",
+    "claim_ids": [
+      "claim_demo_company",
+      "claim_demo_hypothesis"
+    ],
+    "source_refs": [
+      "company:U_DEMO_001:CL_PRODUCT_LOA_MARK",
+      "news:news_demo_001"
+    ],
+    "epistemic_status": "hypothesis"
+  },
+  "risks": [
+    {
+      "item_id": "item_demo_risk",
+      "text": "Синтетический элемент для тестирования provenance",
+      "claim_ids": [
+        "claim_demo_hypothesis"
+      ],
+      "source_refs": [
+        "company:U_DEMO_001:CL_PRODUCT_LOA_MARK",
+        "news:news_demo_001"
+      ],
+      "epistemic_status": "hypothesis"
+    }
+  ],
+  "opportunities": [],
+  "possible_actions": [
+    {
+      "item_id": "item_demo_action",
+      "text": "Синтетический элемент для тестирования provenance",
+      "claim_ids": [
+        "claim_demo_hypothesis"
+      ],
+      "source_refs": [
+        "company:U_DEMO_001:CL_PRODUCT_LOA_MARK",
+        "news:news_demo_001"
+      ],
+      "epistemic_status": "hypothesis"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim_demo_news",
+      "kind": "news_fact",
+      "text": "Синтетическая новость содержит тестовое событие",
+      "source_refs": [
+        "news:news_demo_001"
+      ],
+      "uncertainty": null
+    },
+    {
+      "claim_id": "claim_demo_company",
+      "kind": "company_fact",
+      "text": "В синтетическом профиле задан LOA=true",
+      "source_refs": [
+        "company:U_DEMO_001:CL_PRODUCT_LOA_MARK"
+      ],
+      "uncertainty": null
+    },
+    {
+      "claim_id": "claim_demo_hypothesis",
+      "kind": "ai_hypothesis",
+      "text": "Вымышленное предположение о возможном внимании к условиям",
+      "source_refs": [
+        "company:U_DEMO_001:CL_PRODUCT_LOA_MARK",
+        "news:news_demo_001"
+      ],
+      "uncertainty": "Условия договоров неизвестны"
+    },
+    {
+      "claim_id": "claim_demo_payment",
+      "kind": "payment_fact",
+      "text": "Синтетический наблюдаемый платёж не доказывает поставку",
+      "source_refs": [
+        "payment:edge_demo_001"
+      ],
+      "uncertainty": null
+    }
+  ],
+  "bank_position": {
+    "status": "not_found",
+    "summary": null,
+    "claim_ids": [],
+    "evidence_ids": []
+  },
+  "limitations": [
+    "Только синтетические данные; LLM не запускалась",
+    "Единицы сумм не установлены"
+  ],
+  "graph_highlights": [
+    {
+      "node_id": "U_DEMO_MISSING",
+      "attention": "insufficient_data",
+      "explanation": {
+        "item_id": "item_demo_graph",
+        "text": "Синтетический элемент для тестирования provenance",
+        "claim_ids": [
+          "claim_demo_payment"
+        ],
+        "source_refs": [
+          "payment:edge_demo_001"
+        ],
+        "epistemic_status": "supported"
+      }
+    }
+  ],
+  "generated_at": "2026-10-20T12:00:00+03:00",
+  "llm_mode": "mock"
+}

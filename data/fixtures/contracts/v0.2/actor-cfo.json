@@ -1,0 +1,9 @@
+{
+  "actor_id": "demo_cfo",
+  "role": "cfo",
+  "allowed_company_ids": [
+    "U_DEMO_001",
+    "U_DEMO_002"
+  ],
+  "demo": true
+}
